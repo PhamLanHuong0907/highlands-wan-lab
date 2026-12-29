@@ -1,0 +1,194 @@
+{
+  "KB1": {
+    "name": "KB1 - Mạng nội bộ cửa hàng, kể cả khi đứt cáp (BT01, BT05)",
+    "subtests": {
+      "a_lan_vlan": {
+        "pass": true,
+        "sw_vlans": "port              vlan-id  \neth1              10\n                  20\n                  30\n                  40\n                  50\n                  60\n                  99\n                  999 PVID Egress Untagged\neth2              10 PVID Egress Untagged\neth3              10 PVID Egress Untagged\neth4              10 PVID Egress Untagged\neth5              20 PVID Egress Untagged\neth6              20 PVID Egress Untagged\neth7              30 PVID Egress Untagged\neth8              30 PVID Egress Untagged\neth9              50 PVID Egress Untagged\neth10             60 PVID Egress Untagged\neth11             40 PVID Egress Untagged\nbr0               99\n                  999 PVID Egress Untagged",
+        "rtr_subif": "eth2.10@eth2     UP             10.16.0.1/28 fe80::a8c1:abff:feed:8fcd/64 \neth2.20@eth2     UP             10.16.0.17/28 fe80::a8c1:abff:feed:8fcd/64 \neth2.30@eth2     UP             10.16.0.33/28 fe80::a8c1:abff:feed:8fcd/64 \neth2.40@eth2     UP             192.168.100.1/24 fe80::a8c1:abff:feed:8fcd/64 \neth2.50@eth2     UP             10.16.0.49/28 fe80::a8c1:abff:feed:8fcd/64 \neth2.60@eth2     UP             10.16.0.65/29 fe80::a8c1:abff:feed:8fcd/64 \neth2.99@eth2     UP             10.16.0.73/29 fe80::a8c1:abff:feed:8fcd/64 \ntun0@NONE        UNKNOWN        10.250.0.2/30 fe80::c000:201/64 \ntun1@NONE        UNKNOWN        10.251.0.2/30 fe80::c000:201/64",
+        "pos_to_kds1": "4/4",
+        "pos_to_kds2": "4/4",
+        "pos_to_printer": "4/4",
+        "cam1_to_nvr": "4/4"
+      },
+      "b_dhcp_vlan10": {
+        "pass": true,
+        "assigned_ip": "10.16.0.14/28",
+        "raw": "364: eth1@if363: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 qdisc noqueue state UP group default  link-netnsid 1\n    altname clab-o-71c7510a44c88806\n    inet 10.16.0.14/28 brd 10.16.0.15 scope global dynamic eth1\n       valid_lft 7200sec preferred_lft 7200sec\ndefault via 10.16.0.1 dev eth1 \n10.16.0.0/28 dev eth1 proto kernel scope link src 10.16.0.14 \n172.20.20.0/24 dev eth0 proto kernel scope link src 172.20.20.28"
+      },
+      "c_wan_cut_recovery": {
+        "pass": true,
+        "lan_during_outage": {
+          "kds": 4,
+          "printer": 4,
+          "nvr": 4
+        },
+        "wan_unreachable_during_outage": true,
+        "recovery_seconds": 0.55,
+        "pos_to_srv3_after_recovery": "9/10",
+        "ospf_neighbors_after": "Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n1.1.1.5           1 Full/-          11.524s            9.473s 10.250.0.1      tun0:10.250.0.2                      0     0     0\n1.1.1.6           1 Full/-          9.741s             5.258s 10.251.0.1      tun1:10.251.0.2                      1     0     0"
+      }
+    },
+    "pass": true
+  },
+  "KB2": {
+    "name": "KB2 - GRE over IPsec và POS kết nối Server 3 (BT01, BT04)",
+    "stores": {
+      "CH-HN001": {
+        "pass": true,
+        "ping_100": "100/100",
+        "avg_rtt_ms": 0.63,
+        "http_server3_ok": true,
+        "ikev2_established_count": 2,
+        "aes256_verified": true,
+        "ipsec_packet_counter_delta": 242,
+        "traceroute": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.1  0.130 ms\n 2  10.250.0.1  0.315 ms\n 3  10.0.255.21  1.433 ms\n 4  10.0.4.38  1.340 ms",
+        "tunnels": "tun0@NONE        UNKNOWN        10.250.0.2/30 fe80::c000:201/64 \ntun1@NONE        UNKNOWN        10.251.0.2/30 fe80::c000:201/64",
+        "swanctl_sas": "edge1: #4, ESTABLISHED, IKEv2, 62654fc7c9a9618a_i 03893825e06fab87_r*\n  local  '192.0.2.1' @ 192.0.2.1[4500]\n  remote '203.0.113.1' @ 203.0.113.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 19s ago, rekeying in 13609s\n  gre-edge1: #7, reqid 3, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 19s ago, rekeying in 3284s, expires in 3941s\n    in  cac75a3f,   1304 bytes,    16 packets,     1s ago\n    out c444cac5,   1304 bytes,    16 packets,     1s ago\n    local  192.0.2.1/32[gre]\n    remote 203.0.113.1/32[gre]\nedge2: #3, ESTABLISHED, IKEv2, 5f485630cb6e4e37_i 2775d0fb728c4525_r*\n  local  '192.0.2.1' @ 192.0.2.1[4500]\n  remote '198.51.100.1' @ 198.51.100.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 20s ago, rekeying in 13123s\n  gre-edge2: #6, reqid 1, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 20s ago, rekeying in 3363s, expires in 3940s\n    in  cd7b1dc3,    500 bytes,     7 packets,     2s ago\n    out c543f3a0,    896 bytes,     9 packets,     1s ago\n    local  192.0.2.1/32[gre]\n    remote 198.51.100.1/32[gre]\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available"
+      },
+      "CH-DN001": {
+        "pass": true,
+        "ping_100": "100/100",
+        "avg_rtt_ms": 0.565,
+        "http_server3_ok": true,
+        "ikev2_established_count": 2,
+        "aes256_verified": true,
+        "ipsec_packet_counter_delta": 240,
+        "traceroute": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.20.0.1  0.110 ms\n 2  10.250.32.1  0.312 ms\n 3  10.0.255.33  1.402 ms\n 4  10.0.4.38  1.408 ms",
+        "tunnels": "tun0@NONE        UNKNOWN        10.250.32.2/30 fe80::c000:205/64 \ntun1@NONE        UNKNOWN        10.251.32.2/30 fe80::c000:205/64",
+        "swanctl_sas": "edge2: #2, ESTABLISHED, IKEv2, ce31d3523808ce1d_i* 8234c5d0512183a7_r\n  local  '192.0.2.5' @ 192.0.2.5[4500]\n  remote '198.51.100.1' @ 198.51.100.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 161s ago, rekeying in 13414s\n  gre-edge2: #2, reqid 2, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 161s ago, rekeying in 3181s, expires in 3799s\n    in  c43a5447,   7216 bytes,    75 packets,     2s ago\n    out c6d17c3c,   6484 bytes,    72 packets,     1s ago\n    local  192.0.2.5/32[gre]\n    remote 198.51.100.1/32[gre]\nedge1: #1, ESTABLISHED, IKEv2, 08cfed5d4f2959d6_i* 323b3fb09c28e3c6_r\n  local  '192.0.2.5' @ 192.0.2.5[4500]\n  remote '203.0.113.1' @ 203.0.113.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 161s ago, rekeying in 13447s\n  gre-edge1: #1, reqid 1, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 162s ago, rekeying in 3286s, expires in 3799s\n    in  c295d8a2,   9372 bytes,   103 packets,     2s ago\n    out c2c3fcb0,  10378 bytes,   110 packets,     1s ago\n    local  192.0.2.5/32[gre]\n    remote 203.0.113.1/32[gre]\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available"
+      },
+      "CH-HCM001": {
+        "pass": true,
+        "ping_100": "100/100",
+        "avg_rtt_ms": 0.55,
+        "http_server3_ok": true,
+        "ikev2_established_count": 2,
+        "aes256_verified": true,
+        "ipsec_packet_counter_delta": 243,
+        "traceroute": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.24.0.1  0.093 ms\n 2  10.250.64.1  0.214 ms\n 3  10.0.255.33  0.927 ms\n 4  10.0.4.38  0.892 ms",
+        "tunnels": "tun0@NONE        UNKNOWN        10.250.64.2/30 fe80::c000:209/64 \ntun1@NONE        UNKNOWN        10.251.64.2/30 fe80::c000:209/64",
+        "swanctl_sas": "edge2: #2, ESTABLISHED, IKEv2, 0056cd1a997def6d_i* 646067343bcd65c1_r\n  local  '192.0.2.9' @ 192.0.2.9[4500]\n  remote '198.51.100.1' @ 198.51.100.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 155s ago, rekeying in 13663s\n  gre-edge2: #2, reqid 2, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 155s ago, rekeying in 3126s, expires in 3805s\n    in  c35779ed,   7340 bytes,    76 packets,     2s ago\n    out c33b5c78,   6708 bytes,    74 packets,     1s ago\n    local  192.0.2.9/32[gre]\n    remote 198.51.100.1/32[gre]\nedge1: #1, ESTABLISHED, IKEv2, f744d897284700a9_i* e8824393f0d477c5_r\n  local  '192.0.2.9' @ 192.0.2.9[4500]\n  remote '203.0.113.1' @ 203.0.113.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 155s ago, rekeying in 13388s\n  gre-edge1: #1, reqid 1, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 155s ago, rekeying in 3104s, expires in 3805s\n    in  ce493ac4,   8832 bytes,    95 packets,     0s ago\n    out c294bc53,   9571 bytes,   101 packets,     0s ago\n    local  192.0.2.9/32[gre]\n    remote 203.0.113.1/32[gre]\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available"
+      }
+    },
+    "pass": true
+  },
+  "KB3": {
+    "name": "KB3 - OSPF và tổng hợp tuyến (BT01, BT02)",
+    "pass": true,
+    "core1_3_summaries_ok": true,
+    "core1_no_specific_store_routes": true,
+    "store_receives_10_0_0_0_16_only": true,
+    "no_guest_192_168_100_in_ospf": true,
+    "inter_edge_tunnel901_903_neighbors_full": true,
+    "core1_neighbors": "Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n1.1.1.5           1 Full/-          3m39s             11.132s 10.0.255.22     eth1:10.0.255.21                     0     0     0\n1.1.1.6           1 Full/-          3m28s              9.923s 10.0.255.26     eth2:10.0.255.25                     0     0     0\n1.1.1.2           1 Full/-          4m09s             11.235s 10.0.255.2      eth3:10.0.255.1                      0     0     0\n1.1.1.3           1 Full/-          4m03s             10.026s 10.0.255.6      eth5:10.0.255.5                      0     0     0\n1.1.1.4           1 Full/-          3m54s             11.241s 10.0.255.14     eth6:10.0.255.13                     0     0     0",
+    "core1_ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 0.0.0.0/0 [110/10] via 10.0.255.26, eth2, weight 1, 00:03:23\nO>* 10.0.0.0/23 [110/20] via 10.0.255.6, eth5, weight 1, 00:00:47\n  *                      via 10.0.255.14, eth6, weight 1, 00:00:47\nO>* 10.0.2.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:00:47\n  *                      via 10.0.255.14, eth6, weight 1, 00:00:47\nO>* 10.0.3.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:00:47\n  *                      via 10.0.255.14, eth6, weight 1, 00:00:47\nO>* 10.0.4.0/27 [110/20] via 10.0.255.6, eth5, weight 1, 00:00:47\n  *                      via 10.0.255.14, eth6, weight 1, 00:00:47\nO   10.0.4.32/27 [110/10] is directly connected, br150, weight 1, 00:04:18\nO>* 10.0.4.64/26 [110/20] via 10.0.255.6, eth5, weight 1, 00:00:47\n  *                       via 10.0.255.14, eth6, weight 1, 00:00:47\nO   10.0.255.0/30 [110/10] is directly connected, eth3, weight 1, 00:04:19\nO   10.0.255.4/30 [110/10] is directly connected, eth5, weight 1, 00:04:19\nO>* 10.0.255.8/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:00:47\n  *                        via 10.0.255.6, eth5, weight 1, 00:00:47\nO   10.0.255.12/30 [110/10] is directly connected, eth6, weight 1, 00:04:19\nO>* 10.0.255.16/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:00:47\n  *                         via 10.0.255.14, eth6, weight 1, 00:00:47\nO   10.0.255.20/30 [110/10] is directly connected, eth1, weight 1, 00:04:19\nO   10.0.255.24/30 [110/10] is directly connected, eth2, weight 1, 00:04:19\nO>* 10.0.255.32/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:03:19\n  *                         via 10.0.255.22, eth1, weight 1, 00:03:19\nO>* 10.0.255.36/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:00:47\n  *                         via 10.0.255.26, eth2, weight 1, 00:00:47\nO>* 10.0.255.40/30 [110/20] via 10.0.255.22, eth1, weight 1, 00:00:47\n  *                         via 10.0.255.26, eth2, weight 1, 00:00:47\nO>* 10.16.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:00:47\nO>* 10.20.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:02:42\nO>* 10.24.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:02:29\nO>* 10.250.0.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:03:40\nO>* 10.250.0.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.250.4.172/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.250.32.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:03:40\nO>* 10.250.32.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:03:19\nO>* 10.250.64.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:03:40\nO>* 10.250.64.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:03:19\nO>* 10.251.0.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.251.0.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:03:19\nO>* 10.251.4.172/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:03:19\nO>* 10.251.32.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.251.32.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:03:19\nO>* 10.251.64.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.251.64.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:03:19\nO>* 10.252.1.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:03:24\n  *                        via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.252.2.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:03:24\n  *                        via 10.0.255.26, eth2, weight 1, 00:03:24\nO>* 10.252.3.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:03:24\n  *                        via 10.0.255.26, eth2, weight 1, 00:03:24",
+    "edge1_neighbors": "Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n1.1.1.1           1 Full/-          3m41s              9.998s 10.0.255.21     eth2:10.0.255.22                     0     0     0\n1.1.1.2           1 Full/-          3m44s             10.170s 10.0.255.33     eth3:10.0.255.34                     0     0     0\n1.1.1.6           1 Full/-          3m24s             11.859s 10.0.255.42     eth4:10.0.255.41                     0     0     0\n1.1.1.6           1 Full/-          3m29s             11.859s 10.252.1.2      tun901:10.252.1.1                    0     0     0\n1.1.1.6           1 Full/-          3m29s             11.859s 10.252.2.2      tun902:10.252.2.1                    0     0     0\n1.1.1.6           1 Full/-          3m29s             11.859s 10.252.3.2      tun903:10.252.3.1                    0     0     0\n2.1.1.1           1 Full/-          49.929s            9.543s 10.250.0.2      tun10001:10.250.0.1                  0     0     0\n2.2.1.1           1 Full/-          2m52s             10.565s 10.250.32.2     tun20001:10.250.32.1                 0     0     0\n2.3.1.1           1 Full/-          2m40s             10.710s 10.250.64.2     tun30001:10.250.64.1                 0     0     0",
+    "edge2_neighbors": "Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n1.1.1.1           1 Full/-          3m30s              9.486s 10.0.255.25     eth2:10.0.255.26                     0     0     0\n1.1.1.2           1 Full/-          3m25s              9.658s 10.0.255.37     eth3:10.0.255.38                     0     0     0\n1.1.1.5           1 Full/-          3m25s              9.555s 10.0.255.41     eth4:10.0.255.42                     0     0     0\n1.1.1.5           1 Full/-          3m30s              9.555s 10.252.1.1      tun901:10.252.1.2                    0     0     0\n1.1.1.5           1 Full/-          3m30s              9.555s 10.252.2.1      tun902:10.252.2.2                    0     0     0\n1.1.1.5           1 Full/-          3m30s              9.555s 10.252.3.1      tun903:10.252.3.2                    0     0     0\n2.1.1.1           1 Full/-          48.658s            9.031s 10.251.0.2      tun10001:10.251.0.1                  0     0     0\n2.2.1.1           1 Full/-          2m52s             10.053s 10.251.32.2     tun20001:10.251.32.1                 0     0     0\n2.3.1.1           1 Full/-          2m40s             10.197s 10.251.64.2     tun30001:10.251.64.1                 0     0     0",
+    "ch_hn001_ospf_routes": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO   0.0.0.0/0 [110/10] via 10.250.0.1, tun0, weight 1, 00:00:48\nO>* 10.0.0.0/16 [110/40] via 10.250.0.1, tun0, weight 1, 00:00:49\nO   10.16.0.0/28 [110/10] is directly connected, eth2.10, weight 1, 00:03:19\nO   10.16.0.16/28 [110/10] is directly connected, eth2.20, weight 1, 00:03:19\nO   10.16.0.32/28 [110/10] is directly connected, eth2.30, weight 1, 00:03:19\nO   10.16.0.48/28 [110/10] is directly connected, eth2.50, weight 1, 00:03:19\nO   10.16.0.64/29 [110/10] is directly connected, eth2.60, weight 1, 00:03:19\nO   10.16.0.72/29 [110/10] is directly connected, eth2.99, weight 1, 00:03:19\nO>* 10.20.0.0/14 [110/20] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.24.0.0/14 [110/20] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.250.0.0/19 [110/31] via 10.250.0.1, tun0, weight 1, 00:00:49\nO   10.250.0.0/30 [110/10] is directly connected, tun0, weight 1, 00:03:19\nO>* 10.250.4.172/30 [110/20] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.250.32.0/19 [110/20] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.250.32.0/30 [110/22] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.250.64.0/19 [110/20] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.250.64.0/30 [110/22] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.251.0.0/19 [110/120] via 10.250.0.1, tun0, weight 1, 00:00:49\nO   10.251.0.0/30 [110/100] is directly connected, tun1, weight 1, 00:03:19\nO>* 10.251.4.172/30 [110/111] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.251.32.0/19 [110/111] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.251.32.0/30 [110/111] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.251.64.0/19 [110/111] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.251.64.0/30 [110/111] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.252.1.0/30 [110/11] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.252.2.0/30 [110/11] via 10.250.0.1, tun0, weight 1, 00:00:49\nO>* 10.252.3.0/30 [110/11] via 10.250.0.1, tun0, weight 1, 00:00:49"
+  },
+  "KB4": {
+    "name": "KB4 - Local breakout và NAT (BT01)",
+    "pass": true,
+    "laptop_ip": "inet 10.16.0.62/28 brd 10.16.0.63 scope global dynamic eth1",
+    "traceroute_saas": "traceroute to 192.0.2.130 (192.0.2.130), 30 hops max, 60 byte packets\n 1  10.16.0.49  0.220 ms\n 2  192.0.2.2  0.086 ms\n 3  192.0.2.130  0.174 ms",
+    "traceroute_server3": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.49  0.141 ms\n 2  10.250.0.1  0.239 ms\n 3  10.0.255.33  1.586 ms\n 4  10.0.4.38  1.550 ms",
+    "saas_http_ok": true,
+    "server3_http_ok": true,
+    "saas_saw_nat_ip_192_0_2_1": true,
+    "server3_saw_original_ip_10_16_0_x": true,
+    "saas_http_log": "192.0.2.1 - - [24/Dec/2026 03:50:36] \"GET / HTTP/1.1\" 200 -",
+    "server3_http_log": "10.16.0.2 - - [24/Dec/2026 03:50:16] \"GET / HTTP/1.1\" 200 -\n10.20.0.2 - - [24/Dec/2026 03:50:23] \"GET / HTTP/1.1\" 200 -\n10.24.0.2 - - [24/Dec/2026 03:50:29] \"GET / HTTP/1.1\" 200 -\n10.16.0.62 - - [24/Dec/2026 03:50:37] \"GET / HTTP/1.1\" 200 -",
+    "nat_counters": "table ip nat {\n\tchain postrouting {\n\t\ttype nat hook postrouting priority srcnat; policy accept;\n\t\toifname \"eth1\" ip saddr { 10.16.0.48-10.16.0.71, 192.168.100.0/24 } counter packets 16 bytes 960 masquerade\n\t}\n}"
+  },
+  "KB5": {
+    "name": "KB5 - Hỏng router biên hoặc ISP tại trụ sở (BT05)",
+    "subtests": {
+      "a_edge1_fail_recover": {
+        "pass": true,
+        "recovery_seconds": 11.96,
+        "lost_probes": 5,
+        "path_during_edge1_down": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.1  0.164 ms\n 2  10.251.0.1  0.285 ms\n 3  10.0.255.37  1.204 ms\n 4  10.0.4.38  1.166 ms",
+        "hq_internet_during_edge1_down": "4/4",
+        "path_after_edge1_restore": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.1  0.148 ms\n 2  10.250.0.1  0.327 ms\n 3  10.0.255.33  1.548 ms\n 4  10.0.4.38  1.383 ms",
+        "edge1_ipsec_auto_restored": true
+      },
+      "b_isp1_cut_edge1_alive": {
+        "pass": true,
+        "recovery_seconds": 10.96,
+        "uplink_path_via_edge2": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.1  0.104 ms\n 2  10.251.0.1  0.303 ms\n 3  10.0.255.33  0.354 ms\n 4  10.0.4.38  0.913 ms",
+        "edge1_route_via_tun901": "Routing entry for 10.16.0.0/28\n  Known via \"ospf\", distance 110, metric 111, best\n  Last update 00:00:02 ago\n  * 10.252.1.2, via tun901, weight 1",
+        "tun901_tx_packets_delta": 37,
+        "return_path_via_edge1_tun901_edge2": "traceroute to 10.16.0.2 (10.16.0.2), 6 hops max, 60 byte packets\n 1  10.0.4.34  0.127 ms\n 2  10.0.255.34  0.106 ms\n 3  10.0.255.38  0.089 ms\n 4  10.251.0.2  0.301 ms\n 5  *\n 6  *"
+      },
+      "c_isp2_cut_hq_internet": {
+        "pass": true,
+        "recovery_seconds": 2.78,
+        "hq_internet_path_via_edge1": "traceroute to 192.0.2.130 (192.0.2.130), 30 hops max, 60 byte packets\n 1  10.0.0.2  0.174 ms\n 2  10.0.255.9  0.053 ms\n 3  10.0.255.34  0.057 ms\n 4  203.0.113.2  0.075 ms\n 5  192.0.2.130  0.054 ms",
+        "core1_default_route": "Routing entry for 0.0.0.0/0\n  Known via \"ospf\", distance 110, metric 100, best\n  Last update 00:00:01 ago\n  * 10.0.255.22, via eth1, weight 1"
+      },
+      "d_edge2_down": {
+        "pass": true,
+        "recovery_seconds": 0.58,
+        "hq_internet_path_via_edge1": "traceroute to 192.0.2.130 (192.0.2.130), 30 hops max, 60 byte packets\n 1  10.0.0.2  0.256 ms\n 2  10.0.255.9  0.060 ms\n 3  10.0.255.34  0.057 ms\n 4  203.0.113.2  0.062 ms\n 5  192.0.2.130  0.047 ms",
+        "pos_unaffected": "4/4"
+      }
+    },
+    "pass": true
+  },
+  "KB6": {
+    "name": "KB6 - Hỏng một đường hầm VPN (BT05)",
+    "pass": true,
+    "recovery_seconds": 0.65,
+    "uplink_via_tun1": "traceroute to 10.0.4.38 (10.0.4.38), 30 hops max, 60 byte packets\n 1  10.16.0.1  0.141 ms\n 2  10.251.0.1  0.429 ms\n 3  10.0.255.33  1.017 ms\n 4  10.0.4.38  0.962 ms",
+    "edge1_route_to_hn001_during_fail": "Routing entry for 10.16.0.0/28\n  Known via \"ospf\", distance 110, metric 111, best\n  Last update 00:00:02 ago\n  * 10.252.1.2, via tun901, weight 1",
+    "tun901_tx_packets_delta": 20,
+    "return_via_edge1_tun901_edge2": "traceroute to 10.16.0.2 (10.16.0.2), 6 hops max, 60 byte packets\n 1  10.0.4.34  0.136 ms\n 2  10.0.255.34  0.089 ms\n 3  10.0.255.38  0.192 ms\n 4  10.251.0.2  0.542 ms\n 5  *\n 6  *",
+    "http_server3_ok": true,
+    "dn001_unaffected": "10/10",
+    "hcm001_unaffected": "10/10",
+    "edge1_route_after_restore": "Routing entry for 10.16.0.0/28\n  Known via \"ospf\", distance 110, metric 20, best\n  Last update 00:00:02 ago\n  * 10.250.0.2, via tun10001, weight 1"
+  },
+  "KB7": {
+    "name": "KB7 - LAN trụ sở và dự phòng HSRP/STP (BT05)",
+    "subtests": {
+      "a_dhcp_relay": {
+        "pass": true,
+        "clients": {
+          "PC-NV1": {
+            "ok": true,
+            "raw": "inet 10.0.0.45/23 brd 10.0.1.255 scope global dynamic eth1\ndefault via 10.0.0.1 dev eth1"
+          },
+          "LAPTOP-NV": {
+            "ok": true,
+            "raw": "inet 10.0.2.174/24 brd 10.0.2.255 scope global dynamic eth1\ndefault via 10.0.2.1 dev eth1"
+          },
+          "PHONE-KHACH-TS": {
+            "ok": true,
+            "raw": "inet 10.0.3.240/24 brd 10.0.3.255 scope global dynamic eth1\ndefault via 10.0.3.1 dev eth1"
+          }
+        }
+      },
+      "b_dist1_fail_recover": {
+        "pass": true,
+        "recovery_seconds": 9.18,
+        "dist2_active_vips_during_fail": "inet 10.0.4.1/27 scope global secondary vlan30\n    inet 10.0.3.1/24 scope global secondary vlan40\n    inet 10.0.4.65/26 scope global secondary vlan99\n    inet 10.0.0.1/23 scope global secondary vlan110\n    inet 10.0.2.1/24 scope global secondary vlan120",
+        "dist1_active_vips_after_restore": "inet 10.0.4.1/27 scope global secondary vlan30\n    inet 10.0.3.1/24 scope global secondary vlan40\n    inet 10.0.4.65/26 scope global secondary vlan99\n    inet 10.0.0.1/23 scope global secondary vlan110\n    inet 10.0.2.1/24 scope global secondary vlan120"
+      },
+      "c_dist1_dual_uplink_track": {
+        "pass": true,
+        "recovery_seconds": 0.56,
+        "dist2_became_active": true,
+        "dist1_stepped_down": true,
+        "dist2_vips": "inet 10.0.4.1/27 scope global secondary vlan30\n    inet 10.0.3.1/24 scope global secondary vlan40\n    inet 10.0.4.65/26 scope global secondary vlan99\n    inet 10.0.0.1/23 scope global secondary vlan110\n    inet 10.0.2.1/24 scope global secondary vlan120"
+      },
+      "d_core1_fail_recover": {
+        "pass": true,
+        "recovery_seconds": 4.72,
+        "core2_active_10_0_4_33": true,
+        "pos_http_server3_ok": true
+      }
+    },
+    "pass": true
+  }
+}

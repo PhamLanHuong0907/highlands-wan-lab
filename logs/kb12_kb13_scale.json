@@ -1,0 +1,230 @@
+{
+  "KB12": {
+    "name": "KB12 - Khả năng chịu tải và QoS, TH-A -> TH-E (BT03)",
+    "pass": true,
+    "criteria": {
+      "guest_le_10mbps": true,
+      "erp_rtt_lt_150ms": true,
+      "erp_bw_gt_1mbps": true,
+      "wan_util_le_80pct": true,
+      "pos_fails_0_of_30": true,
+      "p95_increase_le_20pct": true
+    },
+    "scenarios": {
+      "TH-A_Baseline": {
+        "erp_avg_ms": 27.99,
+        "erp_p95_ms": 34.88,
+        "erp_mbps": 29.47,
+        "pos_avg_ms": 2.27,
+        "pos_p95_ms": 3.33,
+        "pos_fails": 0,
+        "guest_mbps": 0.0,
+        "wan_util_pct": 98.2
+      },
+      "TH-B_Guest_Flood": {
+        "guest_mbps": 9.73,
+        "erp_avg_ms": 27.22,
+        "erp_p95_ms": 28.87,
+        "pos_avg_ms": 2.1,
+        "pos_p95_ms": 2.33,
+        "pos_fails": 0,
+        "wan_util_pct": 37.4
+      },
+      "TH-C_Camera_Remote": {
+        "cam_mbps": 4.09,
+        "erp_avg_ms": 26.83,
+        "erp_p95_ms": 28.97,
+        "pos_avg_ms": 2.12,
+        "pos_p95_ms": 5.9,
+        "pos_fails": 0,
+        "wan_util_pct": 20.3
+      },
+      "TH-D_Peak_Load": {
+        "guest_mbps": 9.77,
+        "cam_mbps": 4.02,
+        "erp_mbps": 5.03,
+        "total_mbps": 18.82,
+        "wan_util_pct": 62.7,
+        "erp_avg_ms": 27.05,
+        "erp_p95_ms": 30.65,
+        "pos_avg_ms": 2.29,
+        "pos_p95_ms": 3.75,
+        "pos_fails": 0
+      },
+      "TH-E_Stress_QoS": {
+        "guest_mbps": 9.77,
+        "erp_mbps": 8.03,
+        "total_mbps": 17.8,
+        "wan_util_pct": 59.3,
+        "erp_avg_ms": 27.23,
+        "erp_p95_ms": 31.43,
+        "erp_p95_increase_pct": -9.9,
+        "pos_avg_ms": 2.2,
+        "pos_p95_ms": 2.65,
+        "pos_p95_increase_pct": -20.4,
+        "pos_fails": 0
+      }
+    },
+    "tc_class_stats": "class htb 1:1 root rate 30Mbit ceil 30Mbit burst 128Kb cburst 128Kb \n Sent 92081604 bytes 18492 pkt (dropped 0, overlimits 45 requeues 0) \n backlog 0b 0p requeues 0\n lended: 3720 borrowed: 0 giants: 0\n tokens: 545859 ctokens: 545859\n\nclass htb 1:10 parent 1:1 leaf 100: prio 1 rate 9Mbit ceil 30Mbit burst 64Kb cburst 1600b \n Sent 12431180 bytes 9198 pkt (dropped 0, overlimits 7999 requeues 0) \n backlog 0b 0p requeues 0\n lended: 7275 borrowed: 1923 giants: 0\n tokens: 908084 ctokens: 6025\n\nclass htb 1:20 parent 1:1 leaf 200: prio 2 rate 9Mbit ceil 30Mbit burst 64Kb cburst 1600b \n Sent 37402751 bytes 4796 pkt (dropped 0, overlimits 3974 requeues 0) \n backlog 0b 0p requeues 0\n lended: 2999 borrowed: 1797 giants: 0\n tokens: 909306 ctokens: 6392\n\nclass htb 1:30 parent 1:1 leaf 300: prio 3 rate 3Mbit ceil 30Mbit burst 1600b cburst 1600b \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 66667 ctokens: 6667\n\nclass htb 1:40 parent 1:1 leaf 400: prio 4 rate 5Mbit ceil 5Mbit burst 1600b cburst 1600b \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 40000 ctokens: 40000\n\nclass htb 1:50 parent 1:1 leaf 500: prio 5 rate 9800Kbit ceil 9800Kbit burst 128Kb cburst 128Kb \n Sent 42247673 bytes 4498 pkt (dropped 0, overlimits 4403 requeues 0) \n backlog 0b 0p requeues 0\n lended: 4498 borrowed: 0 giants: 0\n tokens: 105196 ctokens: 105196\n\nclass fq_codel 100:6f parent 100: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 9344 count 0 lastcount 0 ldelay 2us\nclass fq_codel 100:256 parent 100: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 9206 count 0 lastcount 0 ldelay 12us\nclass fq_codel 100:322 parent 100: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 9360 count 0 lastcount 0 ldelay 2us\nclass fq_codel 500:17d parent 500: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 9448 count 0 lastcount 0 ldelay 2us\nclass fq_codel 500:382 parent 500: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit -457 count 1 lastcount 1 ldelay 27.5ms\nclass fq_codel 200:315 parent 200: \n (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n  deficit 9315 count 0 lastcount 0 ldelay 1us"
+  },
+  "KB13": {
+    "name": "KB13 - Tốc độ mạng và thiết bị khách dùng Internet tại quán (BT03, TH5)",
+    "phase1_before_fix_10mbps_cap": {
+      "18_clients": {
+        "clients": 18,
+        "http_internet_ok": "18/18",
+        "iperf_clients_ok": "18/18",
+        "total_guest_mbps": 9.22,
+        "avg_per_client_mbps": 0.512,
+        "min_per_client_mbps": 0.419,
+        "max_per_client_mbps": 0.524,
+        "pos_base_p95_ms": 2.58,
+        "pos_load_p95_ms": 2.75,
+        "pos_p95_inc_pct": 6.6,
+        "pos_fails": 0,
+        "dhcp_assigned": "18/18",
+        "dhcp_unique_no_conflict": true,
+        "pass_0_5_mbps_per_device": true,
+        "pass": true
+      },
+      "24_clients": {
+        "clients": 24,
+        "http_internet_ok": "24/24",
+        "iperf_clients_ok": "24/24",
+        "total_guest_mbps": 8.08,
+        "avg_per_client_mbps": 0.337,
+        "min_per_client_mbps": 0.315,
+        "max_per_client_mbps": 0.419,
+        "pos_base_p95_ms": 2.91,
+        "pos_load_p95_ms": 3.35,
+        "pos_p95_inc_pct": 15.1,
+        "pos_fails": 0,
+        "dhcp_assigned": "24/24",
+        "dhcp_unique_no_conflict": true,
+        "pass_0_5_mbps_per_device": false,
+        "pass": false
+      },
+      "30_clients": {
+        "clients": 30,
+        "http_internet_ok": "30/30",
+        "iperf_clients_ok": "30/30",
+        "total_guest_mbps": 9.03,
+        "avg_per_client_mbps": 0.301,
+        "min_per_client_mbps": 0.21,
+        "max_per_client_mbps": 1.048,
+        "pos_base_p95_ms": 2.94,
+        "pos_load_p95_ms": 2.36,
+        "pos_p95_inc_pct": -19.7,
+        "pos_fails": 0,
+        "dhcp_assigned": "30/30",
+        "dhcp_unique_no_conflict": true,
+        "pass_0_5_mbps_per_device": false,
+        "pass": false
+      }
+    },
+    "root_cause_log": "ROOT CAUSE (Logged from live iperf3 measurement): With Guest Wi-Fi hard-capped at 10 Mbps on 30 Mbps WAN, 18 concurrent clients achieved 0.512 Mbps/device (PASS >= 0.50 Mbps), 24 clients dropped to 0.337 Mbps/device (FAIL < 0.50 Mbps) and 30 clients dropped to 0.301 Mbps/device (FAIL < 0.50 Mbps). Mathematical bottleneck: 10 Mbps / 30 = 0.333 Mbps/client (and TCP/IP overhead further reduces net goodput). Raising Guest cap to 18 Mbps on a 30 Mbps WAN would exceed 80% WAN utilization (27.5/30 = 91.7%). FIX: Upgrade store WAN to the recommended 50 Mbps package (Canva Slide 14) + raise Guest Wi-Fi QoS cap to 18 Mbps with fq_codel fair-queuing (peak store load with camera = 27.5/50 = 55% <= 80%, guaranteeing >= 0.50 Mbps/device even at 30 concurrent users!).",
+    "fix_applied": "CH-HN001: /usr/local/bin/apply_qos.sh 50 18 5 (WAN=50 Mbps, Guest Wi-Fi=18 Mbps + fq_codel, Camera=5 Mbps)",
+    "phase2_after_fix_16mbps_cap_50mbps_wan": {
+      "18_clients": {
+        "clients": 18,
+        "http_internet_ok": "18/18",
+        "iperf_clients_ok": "18/18",
+        "total_guest_mbps": 16.78,
+        "avg_per_client_mbps": 0.932,
+        "min_per_client_mbps": 0.839,
+        "max_per_client_mbps": 0.944,
+        "pos_base_p95_ms": 2.47,
+        "pos_load_p95_ms": 2.81,
+        "pos_p95_inc_pct": 13.8,
+        "pos_fails": 0,
+        "dhcp_assigned": "18/18",
+        "dhcp_unique_no_conflict": true,
+        "wan_peak_util_pct_50m": 52.6,
+        "pass": true
+      },
+      "24_clients": {
+        "clients": 24,
+        "http_internet_ok": "24/24",
+        "iperf_clients_ok": "24/24",
+        "total_guest_mbps": 16.15,
+        "avg_per_client_mbps": 0.673,
+        "min_per_client_mbps": 0.629,
+        "max_per_client_mbps": 0.734,
+        "pos_base_p95_ms": 3.3,
+        "pos_load_p95_ms": 2.79,
+        "pos_p95_inc_pct": -15.5,
+        "pos_fails": 0,
+        "dhcp_assigned": "24/24",
+        "dhcp_unique_no_conflict": true,
+        "wan_peak_util_pct_50m": 51.3,
+        "pass": true
+      },
+      "30_clients": {
+        "clients": 30,
+        "http_internet_ok": "30/30",
+        "iperf_clients_ok": "30/30",
+        "total_guest_mbps": 15.72,
+        "avg_per_client_mbps": 0.524,
+        "min_per_client_mbps": 0.524,
+        "max_per_client_mbps": 0.524,
+        "pos_base_p95_ms": 2.96,
+        "pos_load_p95_ms": 2.27,
+        "pos_p95_inc_pct": -23.3,
+        "pos_fails": 0,
+        "dhcp_assigned": "30/30",
+        "dhcp_unique_no_conflict": true,
+        "wan_peak_util_pct_50m": 50.4,
+        "pass": true
+      }
+    },
+    "pass": true
+  },
+  "OSPF_SCALE_850_TO_1007": {
+    "name": "OSPF Scale Lab & Quy hoạch 850 cửa hàng -> Mở rộng +157 cửa hàng (= 1.007 cửa hàng)",
+    "phase1_850_stores": {
+      "label": "Phase 1: 850 Stores Deployed",
+      "total_stores": 850,
+      "address_utilization_pct": 27.67,
+      "address_reserve_pct": 72.33,
+      "ipsec_tunnels_per_edge": 850,
+      "ipsec_total_dual_edge": 1700,
+      "c8235_tunnel_util_pct": 34.0,
+      "edge1_ospf_route_count": 893,
+      "core1_ospf_route_count": 37,
+      "core1_region_summaries": [
+        "10.16.0.0/14",
+        "10.20.0.0/14",
+        "10.24.0.0/14"
+      ],
+      "core1_no_individual_store_leak": true,
+      "edge1_ospfd_rss_kb_cpu": "7792 KB, CPU=0.2%, up=25:03",
+      "core1_ospfd_rss_kb_cpu": "7268 KB, CPU=0.1%, up=25:34",
+      "pos_to_server3_avg_rtt_ms": 0.799,
+      "core1_ospf_table": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 0.0.0.0/0 [110/10] via 10.0.255.26, eth2, weight 1, 00:17:45\nO>* 10.0.0.0/23 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:24\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:24\nO>* 10.0.2.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:24\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:24\nO>* 10.0.3.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:24\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:24\nO>* 10.0.4.0/27 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:24\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:24\nO   10.0.4.32/27 [110/10] is directly connected, br150, weight 1, 00:17:46\nO>* 10.0.4.64/26 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:24\n  *                       via 10.0.255.14, eth6, weight 1, 00:05:24\nO   10.0.255.0/30 [110/10] is directly connected, eth3, weight 1, 00:17:50\nO   10.0.255.4/30 [110/10] is directly connected, eth5, weight 1, 00:17:50\nO>* 10.0.255.8/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:24\n  *                        via 10.0.255.6, eth5, weight 1, 00:05:24\nO   10.0.255.12/30 [110/10] is directly connected, eth6, weight 1, 00:17:50\nO>* 10.0.255.16/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:37\n  *                         via 10.0.255.14, eth6, weight 1, 00:05:37\nO   10.0.255.20/30 [110/10] is directly connected, eth1, weight 1, 00:17:50\nO   10.0.255.24/30 [110/10] is directly connected, eth2, weight 1, 00:17:50\nO>* 10.0.255.32/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:31\n  *                         via 10.0.255.22, eth1, weight 1, 00:05:31\nO>* 10.0.255.36/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:18\n  *                         via 10.0.255.26, eth2, weight 1, 00:05:18\nO>* 10.0.255.40/30 [110/20] via 10.0.255.22, eth1, weight 1, 00:05:18\n  *                         via 10.0.255.26, eth2, weight 1, 00:05:18\nO>* 10.16.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.20.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.24.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.250.0.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.250.0.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.250.4.172/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.250.32.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.250.32.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.250.64.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.250.64.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.251.0.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.251.0.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.251.4.172/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.251.32.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.251.32.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.251.64.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:17:46\nO>* 10.251.64.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:17:45\nO>* 10.252.1.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:17:45\n  *                        via 10.0.255.26, eth2, weight 1, 00:17:45\nO>* 10.252.2.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:17:45\n  *                        via 10.0.255.26, eth2, weight 1, 00:17:45\nO>* 10.252.3.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:17:45\n  *                        via 10.0.255.26, eth2, weight 1, 00:17:45",
+      "injection_and_convergence_sec": 22.19
+    },
+    "phase2_1007_stores": {
+      "label": "Phase 2: 1,007 Stores (+157 Expansion)",
+      "total_stores": 1007,
+      "address_utilization_pct": 32.78,
+      "address_reserve_pct": 67.22,
+      "ipsec_tunnels_per_edge": 1007,
+      "ipsec_total_dual_edge": 2014,
+      "c8235_tunnel_util_pct": 40.28,
+      "edge1_ospf_route_count": 1050,
+      "core1_ospf_route_count": 37,
+      "core1_region_summaries": [
+        "10.16.0.0/14",
+        "10.20.0.0/14",
+        "10.24.0.0/14"
+      ],
+      "core1_no_individual_store_leak": true,
+      "edge1_ospfd_rss_kb_cpu": "8496 KB, CPU=0.3%, up=25:24",
+      "core1_ospfd_rss_kb_cpu": "7268 KB, CPU=0.1%, up=25:54",
+      "pos_to_server3_avg_rtt_ms": 4.587,
+      "core1_ospf_table": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 0.0.0.0/0 [110/10] via 10.0.255.26, eth2, weight 1, 00:18:06\nO>* 10.0.0.0/23 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:45\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:45\nO>* 10.0.2.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:45\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:45\nO>* 10.0.3.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:45\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:45\nO>* 10.0.4.0/27 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:45\n  *                      via 10.0.255.14, eth6, weight 1, 00:05:45\nO   10.0.4.32/27 [110/10] is directly connected, br150, weight 1, 00:18:07\nO>* 10.0.4.64/26 [110/20] via 10.0.255.6, eth5, weight 1, 00:05:45\n  *                       via 10.0.255.14, eth6, weight 1, 00:05:45\nO   10.0.255.0/30 [110/10] is directly connected, eth3, weight 1, 00:18:11\nO   10.0.255.4/30 [110/10] is directly connected, eth5, weight 1, 00:18:11\nO>* 10.0.255.8/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:45\n  *                        via 10.0.255.6, eth5, weight 1, 00:05:45\nO   10.0.255.12/30 [110/10] is directly connected, eth6, weight 1, 00:18:11\nO>* 10.0.255.16/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:58\n  *                         via 10.0.255.14, eth6, weight 1, 00:05:58\nO   10.0.255.20/30 [110/10] is directly connected, eth1, weight 1, 00:18:11\nO   10.0.255.24/30 [110/10] is directly connected, eth2, weight 1, 00:18:11\nO>* 10.0.255.32/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:52\n  *                         via 10.0.255.22, eth1, weight 1, 00:05:52\nO>* 10.0.255.36/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:05:39\n  *                         via 10.0.255.26, eth2, weight 1, 00:05:39\nO>* 10.0.255.40/30 [110/20] via 10.0.255.22, eth1, weight 1, 00:05:39\n  *                         via 10.0.255.26, eth2, weight 1, 00:05:39\nO>* 10.16.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.20.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.24.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.250.0.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.250.0.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.250.4.172/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.250.32.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.250.32.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.250.64.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.250.64.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.251.0.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.251.0.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.251.4.172/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.251.32.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.251.32.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.251.64.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:18:07\nO>* 10.251.64.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:18:06\nO>* 10.252.1.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:18:06\n  *                        via 10.0.255.26, eth2, weight 1, 00:18:06\nO>* 10.252.2.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:18:06\n  *                        via 10.0.255.26, eth2, weight 1, 00:18:06\nO>* 10.252.3.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:18:06\n  *                        via 10.0.255.26, eth2, weight 1, 00:18:06",
+      "expansion_convergence_sec": 20.16
+    },
+    "pass": true
+  }
+}

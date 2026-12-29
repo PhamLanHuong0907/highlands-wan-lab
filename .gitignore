@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Temporary scripts / local artifacts
+scripts/_run_14_in_real_wt.ps1
+*.log
+!logs/real_console_capture.log
+
+# Containerlab runtime state
+clab-*/
+.highlands-wan.clab.yml.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

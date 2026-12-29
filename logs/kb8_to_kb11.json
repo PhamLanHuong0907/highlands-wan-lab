@@ -1,0 +1,337 @@
+{
+  "KB8": {
+    "name": "KB8 - Ma trận phân quyền 23 luồng (BT04)",
+    "pass": true,
+    "score": "23/23",
+    "flows": [
+      {
+        "id": "KB8.1",
+        "policy": "ALLOW",
+        "desc": "Wi-Fi khách cửa hàng (VLAN 40) -> SAAS",
+        "connected": true,
+        "detail": "HTTP 200",
+        "pass": true
+      },
+      {
+        "id": "KB8.2",
+        "policy": "ALLOW",
+        "desc": "POS (VLAN 10) -> Server 3 (10.0.4.38)",
+        "connected": true,
+        "detail": "HTTP 200",
+        "pass": true
+      },
+      {
+        "id": "KB8.3",
+        "policy": "ALLOW",
+        "desc": "POS (VLAN 10) -> KDS (VLAN 20: 10.16.0.18)",
+        "connected": true,
+        "detail": "4/4 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.4",
+        "policy": "ALLOW",
+        "desc": "Laptop quản lý (VLAN 50) -> SAAS",
+        "connected": true,
+        "detail": "HTTP 200",
+        "pass": true
+      },
+      {
+        "id": "KB8.5",
+        "policy": "ALLOW",
+        "desc": "PC-IT (10.0.4.100) -> NVR (10.16.0.37)",
+        "connected": true,
+        "detail": "4/4 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.6",
+        "policy": "ALLOW",
+        "desc": "PC văn phòng (VLAN 110) -> DNS/FTP/HTTP Servers",
+        "connected": true,
+        "detail": "DNS=10.0.4.38, FTP=OK, HTTP=HTTP 200",
+        "pass": true
+      },
+      {
+        "id": "KB8.7",
+        "policy": "ALLOW",
+        "desc": "Wi-Fi khách trụ sở (VLAN 40) -> SAAS",
+        "connected": true,
+        "detail": "HTTP 200",
+        "pass": true
+      },
+      {
+        "id": "KB8.8",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách cửa hàng -> POS (10.16.0.2)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.9",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách cửa hàng -> KDS (10.16.0.18)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.10",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách cửa hàng -> NVR (10.16.0.37)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.11",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách cửa hàng -> SW-HN001 (10.16.0.74)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.12",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách cửa hàng -> Server 3 (10.0.4.38)",
+        "connected": false,
+        "detail": "HTTP 000",
+        "pass": true
+      },
+      {
+        "id": "KB8.13",
+        "policy": "DENY",
+        "desc": "POS (VLAN 10) -> SAAS (192.0.2.130)",
+        "connected": false,
+        "detail": "HTTP 000",
+        "pass": true
+      },
+      {
+        "id": "KB8.14",
+        "policy": "DENY",
+        "desc": "KDS (VLAN 20) -> SAAS",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.15",
+        "policy": "DENY",
+        "desc": "Camera (VLAN 30) -> SAAS",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.16",
+        "policy": "DENY",
+        "desc": "EDC (VLAN 60) -> Camera (10.16.0.34)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.17",
+        "policy": "DENY",
+        "desc": "Laptop quản lý (VLAN 50) -> POS (10.16.0.2)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.18",
+        "policy": "DENY",
+        "desc": "PC văn phòng (VLAN 110) -> NVR cửa hàng (10.16.0.37)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.19",
+        "policy": "DENY",
+        "desc": "PC văn phòng (VLAN 110) -> Camera trụ sở (10.0.4.4)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.20",
+        "policy": "DENY",
+        "desc": "Wi-Fi khách trụ sở -> Server 3 (10.0.4.38)",
+        "connected": false,
+        "detail": "HTTP 000",
+        "pass": true
+      },
+      {
+        "id": "KB8.21",
+        "policy": "DENY",
+        "desc": "POS CH-HN001 -> POS CH-DN001 (10.20.0.2)",
+        "connected": false,
+        "detail": "0/3 packets",
+        "pass": true
+      },
+      {
+        "id": "KB8.22",
+        "policy": "DENY",
+        "desc": "Router CH-HN001 -> 10.20.0.1 (ACL CHAN-LIEN-CUA-HANG trên EDGE1 Tunnel)",
+        "connected": false,
+        "detail": "0/4 packets, EDGE1 ACL hits=4",
+        "pass": true
+      },
+      {
+        "id": "KB8.23",
+        "policy": "DENY",
+        "desc": "SAAS -> Public IP EDGE1/EDGE2/CH-HN001 (Ping & SSH) + POS vẫn nối Server 3",
+        "connected": false,
+        "detail": "Ping blocked=True, SSH blocked=True, POS->Srv3=OK",
+        "pass": true
+      }
+    ],
+    "edge1_acl_counters": "table inet edge_fw {\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy accept;\n\t\tct state established,related counter packets 916 bytes 77094 accept\n\t\tiifname { \"tun10300\", \"tun10001\", \"tun20001\", \"tun30001\" } ip daddr { 10.16.0.0-10.27.255.255 } counter packets 4 bytes 336 drop comment \"ACL_CHAN_LIEN_CUA_HANG\"\n\t\tiifname \"eth1\" counter packets 0 bytes 0 drop comment \"WAN_INBOUND_DENY\"\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tct state established,related counter packets 4613 bytes 630879 accept\n\t\tiifname \"eth1\" ip protocol { gre, esp } counter packets 1 bytes 140 accept comment \"WAN_IPSEC_GRE_ALLOW\"\n\t\tiifname \"eth1\" udp dport { 500, 4500 } counter packets 3 bytes 1168 accept comment \"WAN_IKE_ALLOW\"\n\t\tiifname \"eth1\" counter packets 0 bytes 0 drop comment \"ACL_INTERNET_VAO_DROP\"\n\t\ttcp dport 22 ip saddr != 10.0.4.100 counter packets 0 bytes 0 drop\n\t\ttcp dport { 23, 80 } counter packets 0 bytes 0 drop\n\t\tudp dport 161 ip saddr != 10.0.4.39 counter packets 0 bytes 0 drop\n\t}\n}",
+    "ch_hn001_acl_counters": "table inet store_fw {\n\tchain forward {\n\t\ttype filter hook forward priority filter; policy drop;\n\t\tct state established,related counter packets 412 bytes 35549 accept comment \"STATEFUL_RETURN_ALLOW\"\n\t\tiifname \"eth2.40\" oifname \"eth1\" ip daddr != 10.0.0.0/8 counter packets 1 bytes 60 accept comment \"KB8_1_GUEST_TO_INTERNET\"\n\t\tiifname \"eth2.40\" counter packets 16 bytes 1248 drop comment \"KB8_8_12_GUEST_BLOCK_INTERNAL\"\n\t\tiifname \"eth2.10\" oifname \"eth2.20\" counter packets 4 bytes 336 accept comment \"KB8_3_POS_TO_KDS\"\n\t\tiifname \"eth2.10\" ip daddr { 10.0.4.36, 10.0.4.38 } counter packets 110 bytes 7080 accept comment \"KB8_2_POS_TO_SERVER3\"\n\t\tiifname \"eth2.10\" oifname \"eth1\" counter packets 4 bytes 240 drop comment \"KB8_13_POS_BLOCK_INTERNET\"\n\t\tiifname \"eth2.10\" ip daddr { 10.16.0.0-10.27.255.255 } counter packets 3 bytes 252 drop comment \"KB8_21_POS_BLOCK_INTERSTORE\"\n\t\tiifname \"eth2.20\" oifname \"eth1\" counter packets 3 bytes 252 drop comment \"KB8_14_KDS_BLOCK_INTERNET\"\n\t\tiifname \"eth2.30\" oifname \"eth1\" counter packets 3 bytes 252 drop comment \"KB8_15_CAM_BLOCK_INTERNET\"\n\t\tiifname \"eth2.50\" oifname \"eth2.10\" counter packets 3 bytes 252 drop comment \"KB8_17_MGMT_BLOCK_POS\"\n\t\tiifname \"eth2.50\" oifname \"eth1\" counter packets 17 bytes 1020 accept comment \"KB8_4_LAPTOP_TO_SAAS\"\n\t\tiifname \"eth2.50\" ip daddr { 10.0.4.36, 10.0.4.38 } counter packets 18 bytes 1080 accept comment \"KB4_LAPTOP_TO_SERVER3\"\n\t\tiifname \"eth2.60\" oifname \"eth2.30\" counter packets 3 bytes 252 drop comment \"KB8_16_EDC_BLOCK_CAM\"\n\t\tiifname \"eth2.60\" oifname \"eth1\" counter packets 0 bytes 0 accept comment \"EDC_TO_INTERNET\"\n\t\tip saddr 10.0.4.100 ip daddr 10.16.0.37 counter packets 1 bytes 84 accept comment \"KB8_5_IT_TO_NVR\"\n\t\tip saddr 10.0.4.100 oifname \"eth2.99\" counter packets 0 bytes 0 accept comment \"KB9_2_IT_TO_SW_MGMT\"\n\t\tip saddr 10.0.4.39 oifname \"eth2.99\" counter packets 0 bytes 0 accept\n\t}\n\n\tchain input {\n\t\ttype filter hook input priority filter; policy accept;\n\t\tct state established,related counter packets 1808 bytes 247007 accept\n\t\tiifname \"eth1\" ip protocol { gre, esp } counter packets 1 bytes 140 accept comment \"WAN_IPSEC_GRE_ALLOW\"\n\t\tiifname \"eth1\" udp dport { 500, 4500 } counter packets 3 bytes 2214 accept comment \"WAN_IKE_ALLOW\"\n\t\tiifname \"eth1\" counter packets 4 bytes 288 drop comment \"KB8_23_ACL_INTERNET_VAO_DROP\"\n\t\ttcp dport 22 ip saddr != 10.0.4.100 counter packets 0 bytes 0 drop comment \"KB9_SSH_ONLY_IT\"\n\t\ttcp dport { 23, 80 } counter packets 0 bytes 0 drop comment \"KB9_BLOCK_TELNET_HTTP\"\n\t\tudp dport 161 ip saddr != 10.0.4.39 counter packets 0 bytes 0 drop comment \"KB10_SNMP_ACL\"\n\t}\n\n\tchain qos_mark {\n\t\ttype filter hook prerouting priority mangle; policy accept;\n\t\tiifname \"eth2.10\" meta mark set 0x0000000a counter packets 276 bytes 20920\n\t\tiifname \"eth2.60\" meta mark set 0x0000000a counter packets 3 bytes 252\n\t\tiifname \"eth2.50\" meta mark set 0x00000014 counter packets 56 bytes 4076\n\t\tiifname \"eth2.99\" meta mark set 0x0000001e counter packets 6 bytes 336\n\t\tiifname \"eth2.30\" meta mark set 0x00000028 counter packets 7 bytes 588\n\t\tiifname \"eth2.40\" meta mark set 0x00000032 counter packets 25 bytes 2350\n\t}\n}"
+  },
+  "KB9": {
+    "name": "KB9 - Kiểm soát quyền quản trị SSH (BT04)",
+    "pass": true,
+    "score": "7/7",
+    "checks": {
+      "1_pc_it_ssh_router": {
+        "pass": true,
+        "detail": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20"
+      },
+      "2_pc_it_ssh_switch": {
+        "pass": true,
+        "detail": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20"
+      },
+      "3_pc_nv1_ssh_blocked": {
+        "pass": true,
+        "detail": "Blocked (refused/timeout)"
+      },
+      "4_guest_ssh_blocked": {
+        "pass": true,
+        "detail": "Blocked (refused/timeout)"
+      },
+      "5_telnet_blocked": {
+        "pass": true,
+        "detail": "Blocked"
+      },
+      "6_http_blocked": {
+        "pass": true,
+        "detail": "Blocked"
+      },
+      "7_unused_port_shutdown": {
+        "pass": true,
+        "detail": "SW-HN001: eth15@if370      DOWN           aa:c1:ab:ff:54:26 <BROADCAST,MULTICAST> | PC-PORT15: down"
+      }
+    }
+  },
+  "KB10": {
+    "name": "KB10 - Giám sát tập trung: NTP, syslog, SNMP (BT06)",
+    "subtests": {
+      "a_ntp_sync": {
+        "pass": true,
+        "nodes": {
+          "CH-HN001": {
+            "synced": true,
+            "sources": "||      Log2(Polling interval) --.      |          |  yyyy = measured offset,\n||                                \\     |          |  zzzz = estimated error.\n||                                 |    |           \\\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.0.4.36                     1   4   277     2   +737ns[ -161ns] +/-  369us",
+            "tracking": "Reference ID    : 0A000424 (10.0.4.36)\nStratum         : 2\nRef time (UTC)  : Thu Dec 24 04:07:18 2026\nSystem time     : 0.000087334 seconds slow of NTP time\nLast offset     : -0.000000898 seconds\nRMS offset      : 0.000002663 seconds"
+          },
+          "EDGE1": {
+            "synced": true,
+            "sources": "||      Log2(Polling interval) --.      |          |  yyyy = measured offset,\n||                                \\     |          |  zzzz = estimated error.\n||                                 |    |           \\\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.0.4.36                     1   4   377     4  +1527ns[-6679ns] +/-   75us",
+            "tracking": "Reference ID    : 0A000424 (10.0.4.36)\nStratum         : 2\nRef time (UTC)  : Thu Dec 24 04:07:19 2026\nSystem time     : 0.000001491 seconds slow of NTP time\nLast offset     : -0.000008206 seconds\nRMS offset      : 0.000003045 seconds"
+          },
+          "CORE1": {
+            "synced": true,
+            "sources": "||      Log2(Polling interval) --.      |          |  yyyy = measured offset,\n||                                \\     |          |  zzzz = estimated error.\n||                                 |    |           \\\nMS Name/IP address         Stratum Poll Reach LastRx Last sample               \n===============================================================================\n^* 10.0.4.36                     1   4   377     4  +7923ns[+8205ns] +/-   49us",
+            "tracking": "Reference ID    : 0A000424 (10.0.4.36)\nStratum         : 2\nRef time (UTC)  : Thu Dec 24 04:07:19 2026\nSystem time     : 0.000001608 seconds fast of NTP time\nLast offset     : +0.000000282 seconds\nRMS offset      : 0.000000383 seconds"
+          }
+        }
+      },
+      "b_syslog_events": {
+        "pass": true,
+        "events_detected": "4/4",
+        "syslog_tail": "CH-HN300 charon: 10[IKE] sending DPD request\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 10[ENC] generating INFORMATIONAL request 122 [ ]\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 13[IKE] sending DPD request\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 13[ENC] generating INFORMATIONAL request 56 [ ]\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 13[NET] sending packet: from 198.51.100.1[4500] to 192.0.2.13[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 10[NET] sending packet: from 192.0.2.13[4500] to 198.51.100.1[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 15[NET] received packet: from 192.0.2.13[4500] to 198.51.100.1[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 15[ENC] parsed INFORMATIONAL request 122 [ ]\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 15[ENC] generating INFORMATIONAL response 122 [ ]\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 15[NET] sending packet: from 198.51.100.1[4500] to 192.0.2.13[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 11[NET] received packet: from 198.51.100.1[4500] to 192.0.2.13[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 11[ENC] parsed INFORMATIONAL request 56 [ ]\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 11[ENC] generating INFORMATIONAL response 56 [ ]\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 11[NET] sending packet: from 192.0.2.13[4500] to 198.51.100.1[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 12[NET] received packet: from 192.0.2.13[4500] to 198.51.100.1[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 14[NET] received packet: from 198.51.100.1[4500] to 192.0.2.13[4500] (80 bytes)\n2026-12-24T04:08:04+00:00 10.0.255.38 EDGE2 charon: 12[ENC] parsed INFORMATIONAL response 56 [ ]\n2026-12-24T04:08:04+00:00 10.250.4.174 CH-HN300 charon: 14[ENC] parsed INFORMATIONAL response 122 [ ]"
+      },
+      "c_snmp_with_acl": {
+        "pass": true,
+        "routers_polled": "5/5",
+        "unauthorized_pc_nv1_blocked": true,
+        "routers": {
+          "EDGE1": {
+            "pass": true,
+            "sysName": "iso.3.6.1.2.1.1.5.0 = STRING: \"EDGE1\"",
+            "ifDescr": "iso.3.6.1.2.1.2.2.1.2.1 = STRING: \"lo\"\niso.3.6.1.2.1.2.2.1.2.2 = STRING: \"gre0\"\niso.3.6.1.2.1.2.2.1.2.3 = STRING: \"gretap0\"\niso.3.6.1.2.1.2.2.1.2.4 = STRING: \"erspan0\"\niso.3.6.1.2.1.2.2.1.2.26 = STRING: \"tun901\"\niso.3.6.1.2.1.2.2.1.2.27 = STRING: \"tun902\"\niso.3.6.1.2.1.2.2.1.2.28 = STRING: \"tun903\"\niso.3.6.1.2.1.2.2.1.2.29 = STRING: \"tun10001\"",
+            "ifOperStatus": "iso.3.6.1.2.1.2.2.1.8.1 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.2 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.3 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.4 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.26 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.27 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.28 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.29 = INTEGER: 1",
+            "ifInOctets": "iso.3.6.1.2.1.2.2.1.10.1 = Counter32: 65428\niso.3.6.1.2.1.2.2.1.10.2 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.3 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.4 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.26 = Counter32: 71908\niso.3.6.1.2.1.2.2.1.10.27 = Counter32: 63584\niso.3.6.1.2.1.2.2.1.10.28 = Counter32: 61788\niso.3.6.1.2.1.2.2.1.10.29 = Counter32: 23685134"
+          },
+          "EDGE2": {
+            "pass": true,
+            "sysName": "iso.3.6.1.2.1.1.5.0 = STRING: \"EDGE2\"",
+            "ifDescr": "iso.3.6.1.2.1.2.2.1.2.1 = STRING: \"lo\"\niso.3.6.1.2.1.2.2.1.2.2 = STRING: \"gre0\"\niso.3.6.1.2.1.2.2.1.2.3 = STRING: \"gretap0\"\niso.3.6.1.2.1.2.2.1.2.4 = STRING: \"erspan0\"\niso.3.6.1.2.1.2.2.1.2.19 = STRING: \"tun901\"\niso.3.6.1.2.1.2.2.1.2.20 = STRING: \"tun902\"\niso.3.6.1.2.1.2.2.1.2.21 = STRING: \"tun903\"\niso.3.6.1.2.1.2.2.1.2.22 = STRING: \"tun10001\"",
+            "ifOperStatus": "iso.3.6.1.2.1.2.2.1.8.1 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.2 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.3 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.4 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.19 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.20 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.21 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.22 = INTEGER: 1",
+            "ifInOctets": "iso.3.6.1.2.1.2.2.1.10.1 = Counter32: 3448\niso.3.6.1.2.1.2.2.1.10.2 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.3 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.4 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.19 = Counter32: 62514\niso.3.6.1.2.1.2.2.1.10.20 = Counter32: 49936\niso.3.6.1.2.1.2.2.1.10.21 = Counter32: 50024\niso.3.6.1.2.1.2.2.1.10.22 = Counter32: 78156"
+          },
+          "CH-HN001": {
+            "pass": true,
+            "sysName": "iso.3.6.1.2.1.1.5.0 = STRING: \"CH-HN001\"",
+            "ifDescr": "iso.3.6.1.2.1.2.2.1.2.1 = STRING: \"lo\"\niso.3.6.1.2.1.2.2.1.2.2 = STRING: \"gre0\"\niso.3.6.1.2.1.2.2.1.2.3 = STRING: \"gretap0\"\niso.3.6.1.2.1.2.2.1.2.4 = STRING: \"erspan0\"\niso.3.6.1.2.1.2.2.1.2.23 = STRING: \"eth2.10\"\niso.3.6.1.2.1.2.2.1.2.24 = STRING: \"eth2.20\"\niso.3.6.1.2.1.2.2.1.2.25 = STRING: \"eth2.30\"\niso.3.6.1.2.1.2.2.1.2.26 = STRING: \"eth2.40\"",
+            "ifOperStatus": "iso.3.6.1.2.1.2.2.1.8.1 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.2 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.3 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.4 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.23 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.24 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.25 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.26 = INTEGER: 1",
+            "ifInOctets": "iso.3.6.1.2.1.2.2.1.10.1 = Counter32: 1312\niso.3.6.1.2.1.2.2.1.10.2 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.3 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.4 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.23 = Counter32: 23694739\niso.3.6.1.2.1.2.2.1.10.24 = Counter32: 1848\niso.3.6.1.2.1.2.2.1.10.25 = Counter32: 700\niso.3.6.1.2.1.2.2.1.10.26 = Counter32: 45336371"
+          },
+          "CH-DN001": {
+            "pass": true,
+            "sysName": "iso.3.6.1.2.1.1.5.0 = STRING: \"CH-DN001\"",
+            "ifDescr": "iso.3.6.1.2.1.2.2.1.2.1 = STRING: \"lo\"\niso.3.6.1.2.1.2.2.1.2.2 = STRING: \"gre0\"\niso.3.6.1.2.1.2.2.1.2.3 = STRING: \"gretap0\"\niso.3.6.1.2.1.2.2.1.2.4 = STRING: \"erspan0\"\niso.3.6.1.2.1.2.2.1.2.7 = STRING: \"tun0\"\niso.3.6.1.2.1.2.2.1.2.8 = STRING: \"tun1\"\niso.3.6.1.2.1.2.2.1.2.267 = STRING: \"eth0\"\niso.3.6.1.2.1.2.2.1.2.292 = STRING: \"eth1\"",
+            "ifOperStatus": "iso.3.6.1.2.1.2.2.1.8.1 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.2 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.3 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.4 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.7 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.8 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.267 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.292 = INTEGER: 1",
+            "ifInOctets": "iso.3.6.1.2.1.2.2.1.10.1 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.2 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.3 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.4 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.7 = Counter32: 62070\niso.3.6.1.2.1.2.2.1.10.8 = Counter32: 41340\niso.3.6.1.2.1.2.2.1.10.267 = Counter32: 47180\niso.3.6.1.2.1.2.2.1.10.292 = Counter32: 275166"
+          },
+          "CH-HCM001": {
+            "pass": true,
+            "sysName": "iso.3.6.1.2.1.1.5.0 = STRING: \"CH-HCM001\"",
+            "ifDescr": "iso.3.6.1.2.1.2.2.1.2.1 = STRING: \"lo\"\niso.3.6.1.2.1.2.2.1.2.2 = STRING: \"gre0\"\niso.3.6.1.2.1.2.2.1.2.3 = STRING: \"gretap0\"\niso.3.6.1.2.1.2.2.1.2.4 = STRING: \"erspan0\"\niso.3.6.1.2.1.2.2.1.2.7 = STRING: \"tun0\"\niso.3.6.1.2.1.2.2.1.2.8 = STRING: \"tun1\"\niso.3.6.1.2.1.2.2.1.2.309 = STRING: \"eth0\"\niso.3.6.1.2.1.2.2.1.2.348 = STRING: \"eth1\"",
+            "ifOperStatus": "iso.3.6.1.2.1.2.2.1.8.1 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.2 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.3 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.4 = INTEGER: 2\niso.3.6.1.2.1.2.2.1.8.7 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.8 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.309 = INTEGER: 1\niso.3.6.1.2.1.2.2.1.8.348 = INTEGER: 1",
+            "ifInOctets": "iso.3.6.1.2.1.2.2.1.10.1 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.2 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.3 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.4 = Counter32: 0\niso.3.6.1.2.1.2.2.1.10.7 = Counter32: 60266\niso.3.6.1.2.1.2.2.1.10.8 = Counter32: 40284\niso.3.6.1.2.1.2.2.1.10.309 = Counter32: 41142\niso.3.6.1.2.1.2.2.1.10.348 = Counter32: 269940"
+          }
+        }
+      }
+    },
+    "pass": true
+  },
+  "KB11": {
+    "name": "KB11 - Mở rộng cửa hàng mới CH-HN300 (BT02)",
+    "pass": true,
+    "stores_connected": "4/4",
+    "vpn_sessions_before": "EDGE1=5\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available, EDGE2=5\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available",
+    "vpn_sessions_after": "EDGE1=4, EDGE2=4, TOTAL=8/8",
+    "core1_3_summaries_unchanged": true,
+    "store_checks": {
+      "CH-HN001": {
+        "pass": true,
+        "ping": "5/5 packets",
+        "http": "HTTP 200"
+      },
+      "CH-DN001": {
+        "pass": true,
+        "ping": "5/5 packets",
+        "http": "HTTP 200"
+      },
+      "CH-HCM001": {
+        "pass": true,
+        "ping": "5/5 packets",
+        "http": "HTTP 200"
+      },
+      "CH-HN300": {
+        "pass": true,
+        "ping": "5/5 packets",
+        "http": "HTTP 200"
+      }
+    },
+    "ch_hn300_ospf_neighbors": "Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL\n1.1.1.5           1 Full/-          34.053s           10.948s 10.250.4.173    tun0:10.250.4.174                    0     0     0\n1.1.1.6           1 Full/-          35.235s            9.770s 10.251.4.173    tun1:10.251.4.174                    0     0     0",
+    "core1_routes_after": "Codes: K - kernel route, C - connected, S - static, R - RIP,\n       O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,\n       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,\n       f - OpenFabric,\n       > - selected route, * - FIB route, q - queued, r - rejected, b - backup\n       t - trapped, o - offload failure\n\nO>* 0.0.0.0/0 [110/10] via 10.0.255.26, eth2, weight 1, 00:15:09\nO>* 10.0.0.0/23 [110/20] via 10.0.255.6, eth5, weight 1, 00:02:48\n  *                      via 10.0.255.14, eth6, weight 1, 00:02:48\nO>* 10.0.2.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:02:48\n  *                      via 10.0.255.14, eth6, weight 1, 00:02:48\nO>* 10.0.3.0/24 [110/20] via 10.0.255.6, eth5, weight 1, 00:02:48\n  *                      via 10.0.255.14, eth6, weight 1, 00:02:48\nO>* 10.0.4.0/27 [110/20] via 10.0.255.6, eth5, weight 1, 00:02:48\n  *                      via 10.0.255.14, eth6, weight 1, 00:02:48\nO   10.0.4.32/27 [110/10] is directly connected, br150, weight 1, 00:15:10\nO>* 10.0.4.64/26 [110/20] via 10.0.255.6, eth5, weight 1, 00:02:48\n  *                       via 10.0.255.14, eth6, weight 1, 00:02:48\nO   10.0.255.0/30 [110/10] is directly connected, eth3, weight 1, 00:15:14\nO   10.0.255.4/30 [110/10] is directly connected, eth5, weight 1, 00:15:14\nO>* 10.0.255.8/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:02:48\n  *                        via 10.0.255.6, eth5, weight 1, 00:02:48\nO   10.0.255.12/30 [110/10] is directly connected, eth6, weight 1, 00:15:14\nO>* 10.0.255.16/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:03:01\n  *                         via 10.0.255.14, eth6, weight 1, 00:03:01\nO   10.0.255.20/30 [110/10] is directly connected, eth1, weight 1, 00:15:14\nO   10.0.255.24/30 [110/10] is directly connected, eth2, weight 1, 00:15:14\nO>* 10.0.255.32/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:02:55\n  *                         via 10.0.255.22, eth1, weight 1, 00:02:55\nO>* 10.0.255.36/30 [110/20] via 10.0.255.2, eth3, weight 1, 00:02:42\n  *                         via 10.0.255.26, eth2, weight 1, 00:02:42\nO>* 10.0.255.40/30 [110/20] via 10.0.255.22, eth1, weight 1, 00:02:42\n  *                         via 10.0.255.26, eth2, weight 1, 00:02:42\nO>* 10.16.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.20.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.24.0.0/14 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.250.0.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.250.0.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.250.4.172/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.250.32.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.250.32.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.250.64.0/19 [110/20] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.250.64.0/30 [110/21] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.251.0.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.251.0.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.251.4.172/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.251.32.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.251.32.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.251.64.0/19 [110/110] via 10.0.255.26, eth2, weight 1, 00:15:10\nO>* 10.251.64.0/30 [110/111] via 10.0.255.22, eth1, weight 1, 00:15:09\nO>* 10.252.1.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:15:09\n  *                        via 10.0.255.26, eth2, weight 1, 00:15:09\nO>* 10.252.2.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:15:09\n  *                        via 10.0.255.26, eth2, weight 1, 00:15:09\nO>* 10.252.3.0/30 [110/11] via 10.0.255.22, eth1, weight 1, 00:15:09\n  *                        via 10.0.255.26, eth2, weight 1, 00:15:09",
+    "edge1_ipsec_sas": "hn300: #23, ESTABLISHED, IKEv2, 71f901c54dcd21de_i 1a925f8c1a8496ba_r*\n  local  '203.0.113.1' @ 203.0.113.1[4500]\n  remote '192.0.2.13' @ 192.0.2.13[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 36s ago, rekeying in 13528s\n  gre-hn300: #10, reqid 4, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 36s ago, rekeying in 3371s, expires in 3924s\n    in  ca44e5a3,   2364 bytes,    30 packets,     2s ago\n    out ce92a7cd,   3543 bytes,    32 packets,     2s ago\n    local  203.0.113.1/32[gre]\n    remote 192.0.2.13/32[gre]\ndn001: #4, ESTABLISHED, IKEv2, 4df1f2b8af71399b_i* 1967033ef3c3efda_r\n  local  '203.0.113.1' @ 203.0.113.1[4500]\n  remote '192.0.2.5' @ 192.0.2.5[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1086s ago, rekeying in 12000s\n  gre-dn001: #7, reqid 2, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1086s ago, rekeying in 2184s, expires in 2874s\n    in  c6bf4025, 134279 bytes,  1379 packets,     2s ago\n    out ccdeec42,  52710 bytes,   617 packets,     3s ago\n    local  203.0.113.1/32[gre]\n    remote 192.0.2.5/32[gre]\nhcm001: #3, ESTABLISHED, IKEv2, d4e8d458e2f60f5b_i* a33b8f114080c5b3_r\n  local  '203.0.113.1' @ 203.0.113.1[4500]\n  remote '192.0.2.9' @ 192.0.2.9[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1086s ago, rekeying in 13175s\n  gre-hcm001: #6, reqid 3, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1086s ago, rekeying in 2158s, expires in 2874s\n    in  c2ca73e2, 135903 bytes,  1381 packets,     2s ago\n    out c4f90c4a,  50862 bytes,   608 packets,     3s ago\n    local  203.0.113.1/32[gre]\n    remote 192.0.2.9/32[gre]\nhn001: #1, ESTABLISHED, IKEv2, 8786e06adddc835c_i* 704b959700c5b3ef_r\n  local  '203.0.113.1' @ 203.0.113.1[4500]\n  remote '192.0.2.1' @ 192.0.2.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1086s ago, rekeying in 12882s\n  gre-hn001: #5, reqid 1, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1086s ago, rekeying in 2335s, expires in 2874s\n    in  cfa9296f, 23753760 bytes, 22512 packets,     0s ago\n    out cf1b767d, 1132330 bytes, 14965 packets,     3s ago\n    local  203.0.113.1/32[gre]\n    remote 192.0.2.1/32[gre]\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available",
+    "edge2_ipsec_sas": "hn300: #40, ESTABLISHED, IKEv2, ebf95be55834d722_i dee769b2ef6cb4ce_r*\n  local  '198.51.100.1' @ 198.51.100.1[4500]\n  remote '192.0.2.13' @ 192.0.2.13[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 36s ago, rekeying in 13903s\n  gre-hn300: #11, reqid 4, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 36s ago, rekeying in 3264s, expires in 3924s\n    in  cdda4424,   2888 bytes,    21 packets,     3s ago\n    out cfd9d37e,   3428 bytes,    20 packets,     2s ago\n    local  198.51.100.1/32[gre]\n    remote 192.0.2.13/32[gre]\nhn001: #18, ESTABLISHED, IKEv2, 5f485630cb6e4e37_i* 2775d0fb728c4525_r\n  local  '198.51.100.1' @ 198.51.100.1[4500]\n  remote '192.0.2.1' @ 192.0.2.1[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1153s ago, rekeying in 12412s\n  gre-hn001: #8, reqid 1, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1153s ago, rekeying in 2124s, expires in 2807s\n    in  c543f3a0,  75120 bytes,   789 packets,     1s ago\n    out cd7b1dc3,  52458 bytes,   638 packets,     2s ago\n    local  198.51.100.1/32[gre]\n    remote 192.0.2.1/32[gre]\nhcm001: #12, ESTABLISHED, IKEv2, 0056cd1a997def6d_i 646067343bcd65c1_r*\n  local  '198.51.100.1' @ 198.51.100.1[4500]\n  remote '192.0.2.9' @ 192.0.2.9[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1276s ago, rekeying in 12957s\n  gre-hcm001: #7, reqid 3, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1276s ago, rekeying in 2059s, expires in 2684s\n    in  c33b5c78,  47357 bytes,   558 packets,     3s ago\n    out c35779ed,  44572 bytes,   537 packets,     2s ago\n    local  198.51.100.1/32[gre]\n    remote 192.0.2.9/32[gre]\ndn001: #9, ESTABLISHED, IKEv2, ce31d3523808ce1d_i 8234c5d0512183a7_r*\n  local  '198.51.100.1' @ 198.51.100.1[4500]\n  remote '192.0.2.5' @ 192.0.2.5[4500]\n  AES_CBC-128/HMAC_SHA2_256_128/PRF_HMAC_SHA2_256/MODP_3072\n  established 1288s ago, rekeying in 12162s\n  gre-dn001: #6, reqid 2, INSTALLED, TRANSPORT, ESP:AES_CBC-256/HMAC_SHA2_256_128\n    installed 1288s ago, rekeying in 1989s, expires in 2672s\n    in  c6d17c3c,  56209 bytes,   624 packets,     3s ago\n    out c43a5447,  45828 bytes,   551 packets,     2s ago\n    local  198.51.100.1/32[gre]\n    remote 192.0.2.5/32[gre]\n\nplugin 'test-vectors': failed to load - test_vectors_plugin_create not found and no plugin file available\nplugin 'ldap': failed to load - ldap_plugin_create not found and no plugin file available\nplugin 'pkcs11': failed to load - pkcs11_plugin_create not found and no plugin file available\nplugin 'aesni': failed to load - aesni_plugin_create not found and no plugin file available\nplugin 'rdrand': failed to load - rdrand_plugin_create not found and no plugin file available\nplugin 'openssl': failed to load - openssl_plugin_create not found and no plugin file available\nplugin 'gcrypt': failed to load - gcrypt_plugin_create not found and no plugin file available\nplugin 'af-alg': failed to load - af_alg_plugin_create not found and no plugin file available\nplugin 'curve25519': failed to load - curve25519_plugin_create not found and no plugin file available\nplugin 'agent': failed to load - agent_plugin_create not found and no plugin file available\nplugin 'chapoly': failed to load - chapoly_plugin_create not found and no plugin file available\nplugin 'cmac': failed to load - cmac_plugin_create not found and no plugin file available\nplugin 'ctr': failed to load - ctr_plugin_create not found and no plugin file available\nplugin 'ccm': failed to load - ccm_plugin_create not found and no plugin file available\nplugin 'gcm': failed to load - gcm_plugin_create not found and no plugin file available\nplugin 'ntru': failed to load - ntru_plugin_create not found and no plugin file available\nplugin 'curl': failed to load - curl_plugin_create not found and no plugin file available"
+  }
+}

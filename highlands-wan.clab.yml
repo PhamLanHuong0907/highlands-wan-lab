@@ -1,0 +1,128 @@
+name: highlands-wan
+
+topology:
+  defaults:
+    kind: linux
+    image: highlands-node:latest
+    binds:
+      - /lib/modules:/lib/modules:ro
+
+  nodes:
+    # === WAN / INTERNET / ISPs / SAAS ===
+    INTERNET: {}
+    ISP1: {}
+    ISP2: {}
+    SAAS: {}
+
+    # === HQ EDGE & CORE & DISTRIBUTION & ACCESS ===
+    EDGE1: {}
+    EDGE2: {}
+    CORE1: {}
+    CORE2: {}
+    SRV-SW: {}
+    DIST1: {}
+    DIST2: {}
+    ACC1: {}
+
+    # === HQ SERVERS & CLIENTS ===
+    SERVER1: {}
+    SERVER2: {}
+    SERVER3: {}
+    SERVER4: {}
+    PC-IT: {}
+    PC-NV1: {}
+    LAPTOP-NV: {}
+    PHONE-KHACH-TS: {}
+    CAM-TS: {}
+
+    # === STORE NORTH #1 (CH-HN001 - Area 1) ===
+    CH-HN001: {}
+    SW-HN001: {}
+    POS-HN001: {}
+    PRINTER-HN001: {}
+    PC-NEW-HN001: {}
+    KDS1-HN001: {}
+    KDS2-HN001: {}
+    CAM1-HN001: {}
+    NVR-HN001: {}
+    LAPTOP-HN001: {}
+    EDC-HN001: {}
+    PHONE1-HN001: {}
+    PC-PORT15: {}
+
+    # === STORE CENTRAL #1 (CH-DN001 - Area 2) ===
+    CH-DN001: {}
+    POS-DN001: {}
+
+    # === STORE SOUTH #1 (CH-HCM001 - Area 3) ===
+    CH-HCM001: {}
+    POS-HCM001: {}
+
+    # === EXPANSION STORE (CH-HN300 - Area 1, KB11) ===
+    CH-HN300: {}
+    POS-HN300: {}
+
+  links:
+    # --- WAN / ISP / SAAS ---
+    - endpoints: ["EDGE1:eth1", "ISP1:eth1"]
+    - endpoints: ["ISP1:eth2", "INTERNET:eth1"]
+    - endpoints: ["EDGE2:eth1", "ISP2:eth1"]
+    - endpoints: ["ISP2:eth2", "INTERNET:eth2"]
+    - endpoints: ["INTERNET:eth3", "SAAS:eth1"]
+    - endpoints: ["INTERNET:eth4", "CH-HN001:eth1"]
+    - endpoints: ["INTERNET:eth5", "CH-DN001:eth1"]
+    - endpoints: ["INTERNET:eth6", "CH-HCM001:eth1"]
+    - endpoints: ["INTERNET:eth7", "CH-HN300:eth1"]
+
+    # --- HQ EDGE <-> CORE & EDGE <-> EDGE ---
+    - endpoints: ["EDGE1:eth2", "CORE1:eth1"]
+    - endpoints: ["EDGE1:eth3", "CORE2:eth1"]
+    - endpoints: ["EDGE2:eth2", "CORE1:eth2"]
+    - endpoints: ["EDGE2:eth3", "CORE2:eth2"]
+    - endpoints: ["EDGE1:eth4", "EDGE2:eth4"]
+
+    # --- HQ CORE <-> CORE, SRV-SW, DIST ---
+    - endpoints: ["CORE1:eth3", "CORE2:eth3"]
+    - endpoints: ["CORE1:eth4", "SRV-SW:eth1"]
+    - endpoints: ["CORE2:eth4", "SRV-SW:eth2"]
+    - endpoints: ["CORE1:eth5", "DIST1:eth1"]
+    - endpoints: ["CORE2:eth5", "DIST1:eth2"]
+    - endpoints: ["CORE1:eth6", "DIST2:eth1"]
+    - endpoints: ["CORE2:eth6", "DIST2:eth2"]
+
+    # --- HQ SRV-SW <-> SERVERS ---
+    - endpoints: ["SRV-SW:eth3", "SERVER1:eth1"]
+    - endpoints: ["SRV-SW:eth4", "SERVER2:eth1"]
+    - endpoints: ["SRV-SW:eth5", "SERVER3:eth1"]
+    - endpoints: ["SRV-SW:eth6", "SERVER4:eth1"]
+
+    # --- HQ DIST <-> DIST (Po2 Trunk) & DIST <-> ACC1 (RSTP Trunk) ---
+    - endpoints: ["DIST1:eth3", "DIST2:eth3"]
+    - endpoints: ["DIST1:eth4", "ACC1:eth1"]
+    - endpoints: ["DIST2:eth4", "ACC1:eth2"]
+
+    # --- HQ ACC1 <-> HQ CLIENTS ---
+    - endpoints: ["ACC1:eth3", "PC-IT:eth1"]
+    - endpoints: ["ACC1:eth4", "PC-NV1:eth1"]
+    - endpoints: ["ACC1:eth5", "LAPTOP-NV:eth1"]
+    - endpoints: ["ACC1:eth6", "PHONE-KHACH-TS:eth1"]
+    - endpoints: ["ACC1:eth7", "CAM-TS:eth1"]
+
+    # --- STORE CH-HN001 (Router <-> 802.1Q Switch <-> Devices) ---
+    - endpoints: ["CH-HN001:eth2", "SW-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth2", "POS-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth3", "PRINTER-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth4", "PC-NEW-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth5", "KDS1-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth6", "KDS2-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth7", "CAM1-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth8", "NVR-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth9", "LAPTOP-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth10", "EDC-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth11", "PHONE1-HN001:eth1"]
+    - endpoints: ["SW-HN001:eth15", "PC-PORT15:eth1"]
+
+    # --- OTHER STORES (CH-DN001, CH-HCM001, CH-HN300) ---
+    - endpoints: ["CH-DN001:eth2", "POS-DN001:eth1"]
+    - endpoints: ["CH-HCM001:eth2", "POS-HCM001:eth1"]
+    - endpoints: ["CH-HN300:eth2", "POS-HN300:eth1"]
