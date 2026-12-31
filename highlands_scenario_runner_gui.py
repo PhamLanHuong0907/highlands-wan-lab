@@ -6,12 +6,21 @@ lets the user click ONE button to run ALL scenarios sequentially with live strea
 real-time PASS/FAIL status badges, progress bar, and individual scenario execution!
 """
 
+import os
 import queue
 import subprocess
 import threading
 import time
 import tkinter as tk
 from tkinter import ttk, scrolledtext
+
+def to_wsl_path(path):
+    """D:\\dir\\file -> /mnt/d/dir/file (đường dẫn trên WSL)."""
+    drive, rest = os.path.splitdrive(os.path.abspath(path))
+    return f"/mnt/{drive[0].lower()}{rest}".replace("\\", "/") if drive else rest
+
+
+RUN_KB_SCRIPT = to_wsl_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "run_single_kb.py"))
 
 SCENARIOS = [
     ("KB1",  "KB1 – [GNS3] Mạng nội bộ CH-HN001 & chịu lỗi đứt cáp WAN"),
@@ -249,7 +258,7 @@ class ScenarioRunnerApp(tk.Tk):
             cmd = [
                 "wsl", "-d", "Ubuntu", "-u", "root", "--",
                 "python3", "-u",
-                "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/run_single_kb.py",
+                RUN_KB_SCRIPT,
                 code,
             ]
             try:

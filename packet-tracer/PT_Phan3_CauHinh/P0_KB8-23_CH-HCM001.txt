@@ -1,0 +1,25 @@
+! CH-HCM001: CBAC + ACL chieu vao tren Gi0/0 (KB8.23)
+configure terminal
+ip inspect name NOIBO-RA tcp
+ip inspect name NOIBO-RA udp
+ip inspect name NOIBO-RA icmp
+ip access-list extended INTERNET-VAO
+ permit udp host 203.0.113.1 host 192.0.2.9 eq 500
+ permit udp host 203.0.113.1 host 192.0.2.9 eq 4500
+ permit esp host 203.0.113.1 host 192.0.2.9
+ permit gre host 203.0.113.1 host 192.0.2.9
+ permit udp host 198.51.100.1 host 192.0.2.9 eq 500
+ permit udp host 198.51.100.1 host 192.0.2.9 eq 4500
+ permit esp host 198.51.100.1 host 192.0.2.9
+ permit gre host 198.51.100.1 host 192.0.2.9
+ permit icmp any host 192.0.2.9 echo-reply
+ permit icmp any host 192.0.2.9 unreachable
+ permit icmp any host 192.0.2.9 ttl-exceeded
+ deny ip any any
+ exit
+interface GigabitEthernet0/0
+ ip inspect NOIBO-RA out
+ ip access-group INTERNET-VAO in
+ exit
+end
+write memory

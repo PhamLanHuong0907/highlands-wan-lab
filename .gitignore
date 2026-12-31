@@ -18,3 +18,8 @@ clab-*/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Cisco Packet Tracer / Office temporary files
+*.pkt~
+*.pkt.bak
+~$*

@@ -1,8 +1,9 @@
+import os
 import subprocess
 import sys
 import time
 
-SCRIPT = "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/run_single_kb.py"
+SCRIPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_single_kb.py")
 KBS = sys.argv[1:] if len(sys.argv) > 1 else [f"KB{i}" for i in range(1, 15)]
 
 results = []

@@ -13,7 +13,8 @@ import time
 from datetime import datetime
 
 PREFIX = "clab-highlands-wan-"
-LOG_DIR = "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/logs"
+LAB_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LOG_DIR = os.path.join(LAB_DIR, "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
 
 

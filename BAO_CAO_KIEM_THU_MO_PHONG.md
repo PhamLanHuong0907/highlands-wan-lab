@@ -155,18 +155,18 @@ Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Wi
 ### Cách A: Mở trực tiếp trên GNS3 Desktop (`3.1.0a8`)
 1. Khởi động server GNS3 `3.1.0a8` trên WSL2 và mở chuyển tiếp cầu `gns3+`:
    ```powershell
-   wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/09_start_gns3_v3.sh
-   wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/verify_gns3_live.sh
+   wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/09_start_gns3_v3.sh
+   wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/verify_gns3_live.sh
    ```
 2. Mở **GNS3** (`C:\Program Files\GNS3\gns3.exe`), kết nối Remote Controller `localhost:3080` (`admin` / `admin`), mở project **`Highlands-Coffee-850-to-1007-LIVE`**.
 3. Nhấp đúp vào `EDGE1`, `CORE1`, `POS-HN001`, `LAPTOP-HN001` để chạy lệnh kiểm tra `vtysh -c "show ip route ospf"`, `ping 10.0.4.38`, `curl http://192.0.2.130/`.
 
 ### Cách B: Chạy tự động toàn bộ 14 kịch bản trên Containerlab (WSL2)
 ```powershell
-wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/02_build_and_deploy.sh
-wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/03_run_kb1_to_kb7.py
-wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/04_run_kb8_to_kb11.py
-wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/05_run_kb12_kb13_and_scale.py
+wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/02_build_and_deploy.sh
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/03_run_kb1_to_kb7.py
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/04_run_kb8_to_kb11.py
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/05_run_kb12_kb13_and_scale.py
 powershell -ExecutionPolicy Bypass -File .\scripts\capture_14_real_consoles.ps1
 ```
 

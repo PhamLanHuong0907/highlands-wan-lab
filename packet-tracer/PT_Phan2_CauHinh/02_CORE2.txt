@@ -1,0 +1,134 @@
+! CORE2 - Catalyst 3650-24PS (Core)
+
+!==================================================
+! BUOC 1: QUAN TRI CO BAN
+!==================================================
+enable
+configure terminal
+hostname CORE2
+no ip domain-lookup
+ip domain-name chuoicaphe.lab
+enable secret Lab@Enable1
+username admin privilege 15 secret Lab@Admin1
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.0.4.64 0.0.0.63
+access-list 20 permit host 10.0.4.39
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+! PT: switch khong co lenh ip http server, bo qua
+service timestamps log datetime msec
+ntp server 10.0.4.36
+logging host 10.0.4.39
+! PT: switch khong cho gan ACL vao community SNMP (gioi han, Muc 3.11)
+snmp-server community LabRO-QTM RO
+end
+write memory
+
+!==================================================
+! BUOC 2: CHUYEN MACH (VLAN, Po1, trunk SRV-SW, STP)
+!==================================================
+configure terminal
+vlan 150
+ name SERVER
+vlan 998
+ name TRUNG-CHUYEN-CORE
+vlan 999
+ name NATIVE
+ exit
+spanning-tree mode rapid-pvst
+spanning-tree vlan 150,998 root secondary
+! Po1 toi core con lai (LACP). Neu bao loi dong "encapsulation" thi bo qua.
+interface range GigabitEthernet1/0/1 - 2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 150,998
+ channel-group 1 mode active
+ no shutdown
+ exit
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 150,998
+ exit
+! Trunk xuong SRV-SW
+interface GigabitEthernet1/0/7
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 150
+ no shutdown
+ exit
+! Cong bo trong
+interface range GigabitEthernet1/0/8 - 24
+ shutdown
+ exit
+end
+write memory
+
+!==================================================
+! BUOC 3: DINH TUYEN TRU SO (cong L3, HSRP VLAN 150, OSPF area 0)
+!==================================================
+configure terminal
+ip routing
+interface GigabitEthernet1/0/3
+ description L3 toi DIST1 Gi0/2
+ no switchport
+ ip address 10.0.255.13 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet1/0/4
+ description L3 toi DIST2 Gi0/2
+ no switchport
+ ip address 10.0.255.17 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet1/0/5
+ description L3 toi EDGE2 Gi0/1
+ no switchport
+ ip address 10.0.255.25 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet1/0/6
+ description L3 toi EDGE1 Gi0/2
+ no switchport
+ ip address 10.0.255.33 255.255.255.252
+ no shutdown
+ exit
+interface Vlan998
+ ip address 10.0.255.2 255.255.255.252
+ no shutdown
+ exit
+interface Vlan150
+ ip address 10.0.4.35 255.255.255.240
+ standby 150 ip 10.0.4.33
+ standby 150 priority 100
+ standby 150 preempt
+ no shutdown
+ exit
+interface Loopback0
+ ip address 10.0.254.2 255.255.255.255
+ exit
+router ospf 1
+ router-id 1.1.1.2
+ passive-interface default
+ no passive-interface Vlan998
+ no passive-interface GigabitEthernet1/0/3
+ no passive-interface GigabitEthernet1/0/4
+ no passive-interface GigabitEthernet1/0/5
+ no passive-interface GigabitEthernet1/0/6
+ network 10.0.255.0 0.0.0.3 area 0
+ network 10.0.255.12 0.0.0.3 area 0
+ network 10.0.255.16 0.0.0.3 area 0
+ network 10.0.255.24 0.0.0.3 area 0
+ network 10.0.255.32 0.0.0.3 area 0
+ network 10.0.4.32 0.0.0.15 area 0
+ network 10.0.254.2 0.0.0.0 area 0
+ exit
+end
+write memory

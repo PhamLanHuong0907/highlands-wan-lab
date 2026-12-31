@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -e
+export LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 pkill -x gns3server 2>/dev/null || true
 sleep 0.5
 nohup /opt/gns3-v3-venv/bin/gns3server --host 0.0.0.0 --port 3080 </dev/null >/var/log/gns3server_v3.log 2>&1 &
@@ -33,7 +34,7 @@ print("PROJECTS_BEFORE:", [p["name"] for p in projs])
 
 # 4. Import Highlands-Coffee-WAN-GNS3.gns3project if not present
 if not any(p["name"] == "Highlands-Coffee-WAN-850-to-1007" for p in projs):
-    proj_file = "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/Highlands-Coffee-WAN-GNS3.gns3project"
+    proj_file = os.path.join(os.environ["LAB_DIR"], "Highlands-Coffee-WAN-GNS3.gns3project")
     import uuid
     new_pid = str(uuid.uuid4())
     with open(proj_file, "rb") as f:

@@ -1,0 +1,124 @@
+! SW-HN300 - Catalyst 2960-24TT (switch cua hang)
+
+!==================================================
+! BUOC 1: QUAN TRI CO BAN
+!==================================================
+enable
+configure terminal
+hostname SW-HN300
+no ip domain-lookup
+ip domain-name chuoicaphe.lab
+enable secret Lab@Enable1
+username admin privilege 15 secret Lab@Admin1
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.0.4.64 0.0.0.63
+access-list 20 permit host 10.0.4.39
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+! PT: switch khong co lenh ip http server, bo qua
+service timestamps log datetime msec
+ntp server 10.0.4.36
+logging host 10.0.4.39
+! PT: switch khong cho gan ACL vao community SNMP (gioi han, Muc 3.11)
+snmp-server community LabRO-QTM RO
+ip default-gateway 10.17.43.73
+end
+write memory
+
+!==================================================
+! BUOC 2: CHUYEN MACH (7 VLAN, trunk len router, cong access)
+!==================================================
+configure terminal
+vlan 10
+ name BAN-HANG
+vlan 20
+ name KDS
+vlan 30
+ name CAMERA
+vlan 40
+ name WIFI-KHACH
+vlan 50
+ name QUAN-LY
+vlan 60
+ name THANH-TOAN
+vlan 99
+ name QUAN-TRI
+vlan 999
+ name NATIVE
+ exit
+spanning-tree mode rapid-pvst
+interface GigabitEthernet0/1
+ description Trunk len router
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,99
+ no shutdown
+ exit
+interface range FastEthernet0/1 - 4
+ description POS, may in, LED menu, Order Queue
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/5 - 6
+ description KDS master, KDS 2
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface FastEthernet0/7
+ description EDC
+ switchport mode access
+ switchport access vlan 60
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface FastEthernet0/8
+ description Laptop quan ly
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/9 - 11
+ description Camera 1-3
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface FastEthernet0/12
+ description NVR
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface FastEthernet0/13
+ description AP khach (PT: access VLAN 40)
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ exit
+! Cong du phong: shutdown (KB9 buoc 7)
+interface range FastEthernet0/14 - 24
+ shutdown
+ exit
+interface GigabitEthernet0/2
+ shutdown
+ exit
+interface Vlan99
+ ip address 10.17.43.74 255.255.255.248
+ no shutdown
+ exit
+interface Vlan1
+ shutdown
+ exit
+end
+write memory

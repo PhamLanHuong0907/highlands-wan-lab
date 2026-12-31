@@ -1,0 +1,42 @@
+=== Scenario 0 ===
+KB2 - VPN GRE over IPsec: 4 cua hang ket noi Server 3
+PDU: POS-HN001, POS-DN001, POS-HCM001, POS-HN300 -> Server 3 (10.0.4.38)
+Ky vong: ca 4 PDU Successful. Lan dau co the Failed do ARP/VPN dang thiet lap, bam Fire lai.
+
+=== Scenario 1 ===
+KB4 - Local breakout va NAT: di Internet truc tiep, khong qua tru so
+PDU: PHONE1-HN001 -> SAAS; LAPTOP-HN001 -> SAAS; PC-NV1 -> SAAS; PHONE-KHACH-TS -> SAAS
+Ky vong: ca 4 PDU Successful. Cua hang NAT ra IP WAN cua router cua hang, tru so NAT ra EDGE.
+
+=== Scenario 2 ===
+KB1/KB8 - Luong noi bo duoc phep
+PDU: POS-HN001 -> KDS1-HN001; PC-IT -> NVR-HN001; PC-NV1 -> Server 3 (10.0.4.38)
+Ky vong: ca 3 PDU Successful.
+
+=== Scenario 3 ===
+KB8 - Wi-Fi khach cua hang bi cach ly khoi he thong noi bo
+PDU: PHONE1-HN001 -> POS-HN001; PHONE1-HN001 -> KDS1-HN001; PHONE1-HN001 -> NVR-HN001; PHONE1-HN001 -> Server 3 (10.0.4.38)
+Ky vong: ca 4 PDU Failed (bi ACL chan tai router CH-HN001).
+
+=== Scenario 4 ===
+KB8 - Phan vung noi bo cua hang (VLAN POS, KDS, camera, EDC, quan ly)
+PDU: POS-HN001 -> SAAS; KDS1-HN001 -> SAAS; CAM1-HN001 -> SAAS; EDC-HN001 -> CAM1-HN001; LAPTOP-HN001 -> POS-HN001
+Ky vong: ca 5 PDU Failed.
+
+=== Scenario 5 ===
+KB8 - Phan vung tai tru so
+PDU: PC-NV1 -> NVR-HN001; PC-NV1 -> CAM-TS1; PHONE-KHACH-TS -> Server 3 (10.0.4.38)
+Ky vong: ca 3 PDU Failed.
+
+=== Scenario 6 ===
+KB8.21 - Khong co luong giua cac cua hang (mo hinh Hub-and-Spoke)
+PDU: POS-HN001 -> POS-DN001; POS-HN001 -> POS-HCM001; POS-DN001 -> POS-HCM001
+Ky vong: ca 3 PDU Failed.
+
+=== Scenario 7 ===
+KB6 - Hong mot duong ham VPN, chuyen sang duong ham con lai
+PDU: POS-HN001 -> Server 3 (10.0.4.38), Fire 2 lan
+Cach chay: (1) Fire lan 1, ky vong Successful qua Tunnel0 (EDGE1).
+(2) Tren CH-HN001: conf t / interface Tunnel0 / shutdown, cho OSPF hoi tu (Fast Forward Time).
+(3) Fire lan 2, ky vong Successful qua Tunnel1 (EDGE2).
+(4) Khoi phuc: interface Tunnel0 / no shutdown.

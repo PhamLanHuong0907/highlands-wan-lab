@@ -5,10 +5,11 @@ import os
 import subprocess
 import sys
 
-sys.path.insert(0, "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts")
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SCRIPTS_DIR)
 import importlib.util
 
-LOG_DIR = "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/logs"
+LOG_DIR = os.path.join(os.path.dirname(SCRIPTS_DIR), "logs")
 
 
 def load_mod(name, path):
@@ -26,7 +27,7 @@ for rtr in ["CH-HN001", "CH-DN001", "CH-HCM001"]:
 
 # 1. Re-verify KB5(b) & KB6 and update kb1_to_kb7.json
 print("=== [RE-VERIFY 1/3] Re-running fixed KB5(b) & KB6 ===")
-m1 = load_mod("kb17", "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/03_run_kb1_to_kb7.py")
+m1 = load_mod("kb17", os.path.join(SCRIPTS_DIR, "03_run_kb1_to_kb7.py"))
 p1 = os.path.join(LOG_DIR, "kb1_to_kb7.json")
 d1 = json.load(open(p1, encoding="utf-8"))
 
@@ -64,7 +65,7 @@ print(f"  Updated {p1}: KB5={'PASS' if d1['KB5']['pass'] else 'FAIL'}, KB6={'PAS
 
 # 2. Re-verify KB10 & KB11 and update kb8_to_kb11.json
 print("\n=== [RE-VERIFY 2/3] Re-running fixed KB10 & KB11 ===")
-m2 = load_mod("kb811", "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/04_run_kb8_to_kb11.py")
+m2 = load_mod("kb811", os.path.join(SCRIPTS_DIR, "04_run_kb8_to_kb11.py"))
 p2 = os.path.join(LOG_DIR, "kb8_to_kb11.json")
 d2 = json.load(open(p2, encoding="utf-8"))
 m2.run_kb10()
@@ -76,5 +77,5 @@ print(f"  Updated {p2}: KB10={'PASS' if d2['KB10']['pass'] else 'FAIL'}, KB11={'
 
 # 3. Run fixed KB12, KB13 (Before & After Fix), and OSPF Scale 850 -> 1,007!
 print("\n=== [RE-VERIFY 3/3] Running fixed KB12, KB13, and OSPF Scale 850->1007 ===")
-res = subprocess.run(["python3", "-u", "/mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/05_run_kb12_kb13_and_scale.py"])
+res = subprocess.run(["python3", "-u", os.path.join(SCRIPTS_DIR, "05_run_kb12_kb13_and_scale.py")])
 sys.exit(res.returncode)

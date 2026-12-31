@@ -1,0 +1,98 @@
+enable
+conf t
+ip route 0.0.0.0 0.0.0.0 198.51.100.2
+ip access-list extended NAT-TRUSO
+ permit ip 10.0.0.0 0.0.255.255 any
+ exit
+ip nat inside source list NAT-TRUSO interface GigabitEthernet0/0 overload
+interface GigabitEthernet0/0
+ ip nat outside
+interface GigabitEthernet0/1
+ ip nat inside
+interface GigabitEthernet0/2
+ ip nat inside
+ exit
+router ospf 1
+ default-information originate
+ exit
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+ exit
+crypto ipsec transform-set TS-AES256 esp-aes 256 esp-sha-hmac
+crypto isakmp key HN001-Lab-Key address 192.0.2.1
+crypto isakmp key DN001-Lab-Key address 192.0.2.5
+crypto isakmp key HCM001-Lab-Key address 192.0.2.9
+crypto isakmp key HN300-Lab-Key address 192.0.2.13
+ip access-list extended VPN-HN001
+ permit gre host 198.51.100.1 host 192.0.2.1
+ exit
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 192.0.2.1
+ set transform-set TS-AES256
+ match address VPN-HN001
+ exit
+ip access-list extended VPN-DN001
+ permit gre host 198.51.100.1 host 192.0.2.5
+ exit
+crypto map VPN-MAP 20 ipsec-isakmp
+ set peer 192.0.2.5
+ set transform-set TS-AES256
+ match address VPN-DN001
+ exit
+ip access-list extended VPN-HCM001
+ permit gre host 198.51.100.1 host 192.0.2.9
+ exit
+crypto map VPN-MAP 30 ipsec-isakmp
+ set peer 192.0.2.9
+ set transform-set TS-AES256
+ match address VPN-HCM001
+ exit
+ip access-list extended VPN-HN300
+ permit gre host 198.51.100.1 host 192.0.2.13
+ exit
+crypto map VPN-MAP 40 ipsec-isakmp
+ set peer 192.0.2.13
+ set transform-set TS-AES256
+ match address VPN-HN300
+ exit
+ip inspect name NOIBO-RA tcp
+ip inspect name NOIBO-RA udp
+ip inspect name NOIBO-RA icmp
+interface GigabitEthernet0/0
+ no ip access-group INTERNET-VAO in
+ exit
+no ip access-list extended INTERNET-VAO
+ip access-list extended INTERNET-VAO
+ permit udp host 192.0.2.1 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.1 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.1 host 198.51.100.1
+ permit gre host 192.0.2.1 host 198.51.100.1
+ permit udp host 192.0.2.5 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.5 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.5 host 198.51.100.1
+ permit gre host 192.0.2.5 host 198.51.100.1
+ permit udp host 192.0.2.9 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.9 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.9 host 198.51.100.1
+ permit gre host 192.0.2.9 host 198.51.100.1
+ permit udp host 192.0.2.13 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.13 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.13 host 198.51.100.1
+ permit gre host 192.0.2.13 host 198.51.100.1
+ permit icmp any host 198.51.100.1 echo-reply
+ permit icmp any host 198.51.100.1 unreachable
+ permit icmp any host 198.51.100.1 ttl-exceeded
+ deny ip any any
+ exit
+interface GigabitEthernet0/0
+ no crypto map VPN-MAP
+ crypto map VPN-MAP
+ ip inspect NOIBO-RA out
+ ip access-group INTERNET-VAO in
+ exit
+end
+write memory

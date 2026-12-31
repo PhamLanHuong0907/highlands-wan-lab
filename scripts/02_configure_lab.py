@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Configure all 38 nodes of the Highlands Coffee WAN/LAN Containerlab topology.
+Configure all 40 nodes of the Highlands Coffee WAN/LAN Containerlab topology.
 Implements:
 - Underlay ISP/Internet/SAAS + transparent ISP1/ISP2 transit bridges
 - HQ 3-tier LAN: CORE1/CORE2 (VRRP VIP 10.0.4.33 + RSTP Root), SRV-SW,

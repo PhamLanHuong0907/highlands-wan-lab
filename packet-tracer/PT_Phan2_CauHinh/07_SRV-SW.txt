@@ -1,0 +1,67 @@
+! SRV-SW - Catalyst 2960-24TT (switch may chu)
+
+!==================================================
+! BUOC 1: QUAN TRI CO BAN
+!==================================================
+enable
+configure terminal
+hostname SRV-SW
+no ip domain-lookup
+ip domain-name chuoicaphe.lab
+enable secret Lab@Enable1
+username admin privilege 15 secret Lab@Admin1
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.0.4.64 0.0.0.63
+access-list 20 permit host 10.0.4.39
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+! PT: switch khong co lenh ip http server, bo qua
+service timestamps log datetime msec
+ntp server 10.0.4.36
+logging host 10.0.4.39
+! PT: switch khong cho gan ACL vao community SNMP (gioi han, Muc 3.11)
+snmp-server community LabRO-QTM RO
+ip default-gateway 10.0.4.33
+end
+write memory
+
+!==================================================
+! BUOC 2: CHUYEN MACH (VLAN 150, uplink, cong may chu)
+!==================================================
+configure terminal
+vlan 150
+ name SERVER
+vlan 999
+ name NATIVE
+ exit
+spanning-tree mode rapid-pvst
+interface range GigabitEthernet0/1 - 2
+ description Uplink toi CORE1 (Gi0/1), CORE2 (Gi0/2)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 150
+ no shutdown
+ exit
+interface range FastEthernet0/1 - 5
+ description Server 1-5
+ switchport mode access
+ switchport access vlan 150
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/6 - 24
+ shutdown
+ exit
+interface Vlan150
+ ip address 10.0.4.44 255.255.255.240
+ no shutdown
+ exit
+interface Vlan1
+ shutdown
+ exit
+end
+write memory

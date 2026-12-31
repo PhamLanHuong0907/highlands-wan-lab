@@ -1,0 +1,110 @@
+! CH-HN001: QoS KB12 (theo bang phan bo bang thong QoS, Chuong 3)
+! PT khong co "police" -> gioi han bang "shape average"
+! PT khong gan duoc service-policy len subinterface -> gan len Gi0/1 va Gi0/0
+enable
+configure terminal
+! ----- 1. Nhan dien luu luong -----
+access-list 111 permit ip 10.16.0.0 0.0.0.15 any
+access-list 111 permit ip 10.16.0.64 0.0.0.7 any
+access-list 112 permit ip 10.16.0.48 0.0.0.15 any
+access-list 113 permit ip 10.16.0.72 0.0.0.7 any
+access-list 114 permit ip host 10.16.0.37 any
+access-list 115 permit ip 192.168.100.0 0.0.0.255 any
+access-list 116 permit ip any 192.168.100.0 0.0.0.255
+class-map match-any VAO-POS
+ match access-group 111
+ exit
+class-map match-any VAO-NGHIEPVU
+ match access-group 112
+ exit
+class-map match-any VAO-QUANTRI
+ match access-group 113
+ exit
+class-map match-any VAO-CAMERA
+ match access-group 114
+ exit
+class-map match-any VAO-KHACH
+ match access-group 115
+ exit
+class-map match-any KHACH-TAIXUONG
+ match access-group 116
+ exit
+! ----- 2. Danh dau DSCP khi vao tu LAN -----
+policy-map DANHDAU-LAN
+ class VAO-POS
+  set ip dscp af31
+  exit
+ class VAO-NGHIEPVU
+  set ip dscp af21
+  exit
+ class VAO-QUANTRI
+  set ip dscp cs2
+  exit
+ class VAO-CAMERA
+  set ip dscp af11
+  exit
+ class VAO-KHACH
+  set ip dscp cs1
+  exit
+ exit
+! ----- 3. Phan bo bang thong khi ra WAN -----
+class-map match-any WAN-DIEUKHIEN
+ match ip dscp cs6
+ exit
+class-map match-any WAN-POS
+ match ip dscp af31
+ exit
+class-map match-any WAN-NGHIEPVU
+ match ip dscp af21
+ exit
+class-map match-any WAN-QUANTRI
+ match ip dscp cs2
+ exit
+class-map match-any WAN-CAMERA
+ match ip dscp af11
+ exit
+class-map match-any WAN-KHACH
+ match ip dscp cs1
+ exit
+policy-map WAN-CON
+ class WAN-DIEUKHIEN
+  bandwidth percent 5
+  exit
+ class WAN-POS
+  bandwidth percent 30
+  exit
+ class WAN-NGHIEPVU
+  bandwidth percent 30
+  exit
+ class WAN-QUANTRI
+  bandwidth percent 5
+  exit
+ class WAN-CAMERA
+  shape average 5000000
+  exit
+ class WAN-KHACH
+  shape average 10000000
+  exit
+ class class-default
+  fair-queue
+  exit
+ exit
+! Khong long WAN-CON trong shaper 30 Mbps: PT khong hien thi bo dem cua policy long nhau.
+! Bang thong 30 Mbps duoc khai bang "bandwidth 30000" tren Gi0/0 (buoc 5).
+! ----- 4. Gioi han chieu tai xuong cua khach -----
+policy-map LAN-RA
+ class KHACH-TAIXUONG
+  shape average 10000000
+  exit
+ exit
+! ----- 5. Gan vao cong -----
+interface GigabitEthernet0/1
+ service-policy input DANHDAU-LAN
+ service-policy output LAN-RA
+ exit
+interface GigabitEthernet0/0
+ bandwidth 30000
+ service-policy output WAN-CON
+ exit
+end
+write memory

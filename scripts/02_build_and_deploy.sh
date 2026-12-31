@@ -18,10 +18,10 @@ done
 echo "=== [2/4] Building highlands-node:latest image ==="
 docker build -t highlands-node:latest "$LAB_DIR/docker"
 
-echo "=== [3/4] Deploying 38-node Containerlab topology ==="
+echo "=== [3/4] Deploying 40-node Containerlab topology ==="
 cd "$RUN_DIR"
 containerlab destroy -t highlands-wan.clab.yml --cleanup 2>/dev/null || true
 containerlab deploy -t highlands-wan.clab.yml --reconfigure
 
-echo "=== [4/4] Configuring all 38 nodes (FRR OSPF, strongSwan IPsec, Keepalived, VLANs, ACLs, QoS) ==="
+echo "=== [4/4] Configuring all 40 nodes (FRR OSPF, strongSwan IPsec, Keepalived, VLANs, ACLs, QoS) ==="
 python3 "$LAB_DIR/scripts/02_configure_lab.py"

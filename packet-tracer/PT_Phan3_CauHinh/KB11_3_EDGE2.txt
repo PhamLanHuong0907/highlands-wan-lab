@@ -1,0 +1,52 @@
+! EDGE2: them CH-HN300 (KB11)
+configure terminal
+interface Tunnel10300
+ ip address 10.251.4.173 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 192.0.2.13
+ exit
+router ospf 1
+ network 10.251.4.172 0.0.0.3 area 1
+ exit
+crypto isakmp key HN300-Lab-Key address 192.0.2.13
+ip access-list extended VPN-HN300
+ permit gre host 198.51.100.1 host 192.0.2.13
+ exit
+crypto map VPN-MAP 40 ipsec-isakmp
+ set peer 192.0.2.13
+ set transform-set TS-AES256
+ match address VPN-HN300
+ exit
+! ACL INTERNET-VAO co dong deny o cuoi -> tao lai ca ACL voi 4 cua hang
+interface GigabitEthernet0/0
+ no ip access-group INTERNET-VAO in
+ exit
+no ip access-list extended INTERNET-VAO
+ip access-list extended INTERNET-VAO
+ permit udp host 192.0.2.1 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.1 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.1 host 198.51.100.1
+ permit gre host 192.0.2.1 host 198.51.100.1
+ permit udp host 192.0.2.5 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.5 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.5 host 198.51.100.1
+ permit gre host 192.0.2.5 host 198.51.100.1
+ permit udp host 192.0.2.9 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.9 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.9 host 198.51.100.1
+ permit gre host 192.0.2.9 host 198.51.100.1
+ permit udp host 192.0.2.13 host 198.51.100.1 eq 500
+ permit udp host 192.0.2.13 host 198.51.100.1 eq 4500
+ permit esp host 192.0.2.13 host 198.51.100.1
+ permit gre host 192.0.2.13 host 198.51.100.1
+ ! Chi nhan ICMP tra loi (de router tu ping ra duoc); chan ping tu Internet vao
+ permit icmp any host 198.51.100.1 echo-reply
+ permit icmp any host 198.51.100.1 unreachable
+ permit icmp any host 198.51.100.1 ttl-exceeded
+ deny ip any any
+ exit
+interface GigabitEthernet0/0
+ ip access-group INTERNET-VAO in
+ exit
+end
+write memory

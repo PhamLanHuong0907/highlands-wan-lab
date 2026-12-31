@@ -1,0 +1,322 @@
+! CH-HN001 - Cisco 1941 (router cua hang). LAN 10.16.0.0/24, Area 1
+
+!==================================================
+! BUOC 1: QUAN TRI CO BAN
+!==================================================
+enable
+configure terminal
+hostname CH-HN001
+no ip domain-lookup
+ip domain-name chuoicaphe.lab
+enable secret Lab@Enable1
+username admin privilege 15 secret Lab@Admin1
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+access-list 10 permit 10.0.4.64 0.0.0.63
+access-list 20 permit host 10.0.4.39
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+ login local
+ exit
+no ip http server
+no ip http secure-server
+service timestamps log datetime msec
+ntp server 10.0.4.36
+logging host 10.0.4.39
+snmp-server community LabRO-QTM RO 20
+end
+write memory
+
+!==================================================
+! BUOC 4: LAN CUA HANG (subinterface 7 VLAN, DHCP)
+!==================================================
+configure terminal
+interface GigabitEthernet0/1
+ description Trunk toi SW-HN001
+ no shutdown
+ exit
+interface GigabitEthernet0/1.10
+ description VLAN 10 BAN-HANG
+ encapsulation dot1Q 10
+ ip address 10.16.0.1 255.255.255.240
+ exit
+interface GigabitEthernet0/1.20
+ description VLAN 20 KDS
+ encapsulation dot1Q 20
+ ip address 10.16.0.17 255.255.255.240
+ exit
+interface GigabitEthernet0/1.30
+ description VLAN 30 CAMERA
+ encapsulation dot1Q 30
+ ip address 10.16.0.33 255.255.255.240
+ exit
+interface GigabitEthernet0/1.50
+ description VLAN 50 QUAN-LY
+ encapsulation dot1Q 50
+ ip address 10.16.0.49 255.255.255.240
+ exit
+interface GigabitEthernet0/1.60
+ description VLAN 60 THANH-TOAN
+ encapsulation dot1Q 60
+ ip address 10.16.0.65 255.255.255.248
+ exit
+interface GigabitEthernet0/1.99
+ description VLAN 99 QUAN-TRI
+ encapsulation dot1Q 99
+ ip address 10.16.0.73 255.255.255.248
+ exit
+interface GigabitEthernet0/1.40
+ description VLAN 40 WIFI-KHACH
+ encapsulation dot1Q 40
+ ip address 192.168.100.1 255.255.255.0
+ exit
+! DHCP: VLAN 10 (.6-.14), VLAN 50 (.50-.62), VLAN 40 khach (.10-.254)
+ip dhcp excluded-address 10.16.0.1 10.16.0.5
+ip dhcp excluded-address 10.16.0.49
+ip dhcp excluded-address 192.168.100.1 192.168.100.9
+ip dhcp pool VLAN10
+ network 10.16.0.0 255.255.255.240
+ default-router 10.16.0.1
+ exit
+ip dhcp pool VLAN50
+ network 10.16.0.48 255.255.255.240
+ default-router 10.16.0.49
+ dns-server 10.0.4.36 192.0.2.130
+ exit
+ip dhcp pool VLAN40-KHACH
+ network 192.168.100.0 255.255.255.0
+ default-router 192.168.100.1
+ dns-server 192.0.2.130
+ lease 0 2
+ exit
+end
+write memory
+
+!==================================================
+! BUOC 4: WAN, TUYEN TINH VA NAT (local breakout)
+!==================================================
+configure terminal
+interface GigabitEthernet0/0
+ description WAN toi INTERNET
+ ip address 192.0.2.1 255.255.255.252
+ no shutdown
+ exit
+! Duong toi IP public cua EDGE1, EDGE2 luon di qua ISP (Muc 3.7.6)
+ip route 203.0.113.1 255.255.255.255 192.0.2.2
+ip route 198.51.100.1 255.255.255.255 192.0.2.2
+ip route 0.0.0.0 0.0.0.0 192.0.2.2
+ip route 0.0.0.0 0.0.0.0 Null0 100
+! NAT chi cho VLAN 40, 50, 60 ra Internet; Tunnel khong NAT
+ip access-list extended NAT-INTERNET
+ permit ip 192.168.100.0 0.0.0.255 any
+ permit ip 10.16.0.48 0.0.0.15 any
+ permit ip 10.16.0.64 0.0.0.7 any
+ exit
+ip nat inside source list NAT-INTERNET interface GigabitEthernet0/0 overload
+interface GigabitEthernet0/0
+ ip nat outside
+interface GigabitEthernet0/1.40
+ ip nat inside
+interface GigabitEthernet0/1.50
+ ip nat inside
+interface GigabitEthernet0/1.60
+ ip nat inside
+ exit
+end
+write memory
+
+!==================================================
+! BUOC 5: DUONG HAM GRE VA OSPF STUB AREA
+!==================================================
+configure terminal
+! PT 9.0.1: interface Tunnel chi co "ip address", "tunnel", "shutdown".
+! Khong co description, ip mtu, ip tcp adjust-mss, ip ospf cost (cost = 1000).
+! Tunnel0 -> EDGE1 (chinh), Tunnel1 -> EDGE2 (du phong)
+interface Tunnel0
+ ip address 10.250.0.2 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 203.0.113.1
+ exit
+interface Tunnel1
+ ip address 10.251.0.2 255.255.255.252
+ tunnel source GigabitEthernet0/0
+ tunnel destination 198.51.100.1
+ exit
+router ospf 1
+ router-id 2.1.0.1
+ area 1 stub
+ ! PT khong cho "passive-interface Tunnel..." nen khong dung "passive-interface default"
+ passive-interface GigabitEthernet0/1.10
+ passive-interface GigabitEthernet0/1.20
+ passive-interface GigabitEthernet0/1.30
+ passive-interface GigabitEthernet0/1.50
+ passive-interface GigabitEthernet0/1.60
+ passive-interface GigabitEthernet0/1.99
+ network 10.16.0.0 0.0.0.255 area 1
+ network 10.250.0.0 0.0.0.3 area 1
+ network 10.251.0.0 0.0.0.3 area 1
+ exit
+end
+write memory
+
+!==================================================
+! BUOC 6: MA HOA IPSEC CHO GOI GRE (crypto map, Bang 3.18)
+!==================================================
+configure terminal
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+ exit
+crypto isakmp key HN001-Lab-Key address 203.0.113.1
+crypto isakmp key HN001-Lab-Key address 198.51.100.1
+crypto ipsec transform-set TS-AES256 esp-aes 256 esp-sha-hmac
+ip access-list extended VPN-EDGE1
+ permit gre host 192.0.2.1 host 203.0.113.1
+ exit
+ip access-list extended VPN-EDGE2
+ permit gre host 192.0.2.1 host 198.51.100.1
+ exit
+crypto map VPN-MAP 10 ipsec-isakmp
+ set peer 203.0.113.1
+ set transform-set TS-AES256
+ match address VPN-EDGE1
+ exit
+crypto map VPN-MAP 20 ipsec-isakmp
+ set peer 198.51.100.1
+ set transform-set TS-AES256
+ match address VPN-EDGE2
+ exit
+interface GigabitEthernet0/0
+ crypto map VPN-MAP
+ exit
+end
+write memory
+
+!==================================================
+! BUOC 7: BAO MAT: ACL THEO VLAN (thay ZBF 9 zone, Bang 3.20, Hinh 3.9)
+!==================================================
+! PT 9.0.1 (1941): subinterface va Gi0/0 KHONG co lenh "zone-member",
+! nen khong lam duoc ZBF 9 zone. Thay bang ACL tren tung subinterface:
+!   ...-IN  : goi DI RA tu VLAN (ap "in")
+!   ...-OUT : goi DI VAO VLAN (ap "out")
+! ACL khong co trang thai: chieu ve dung "established" (TCP) va mo ICMP 2 chieu.
+! Cac dong "LUAT KIEM THU" chi de chay kich ban, thiet ke that khong co.
+! Goi tu Internet vao: NAT chi cho goi tra ve cua ket noi tu trong ra.
+configure terminal
+! ---------- VLAN 10 BAN HANG (POS) ----------
+ip access-list extended BANHANG-IN
+ permit tcp 10.16.0.0 0.0.0.15 host 10.0.4.38 eq 80
+ ! LUAT KIEM THU: ping POS -> Server 3 va POS -> KDS
+ permit icmp 10.16.0.0 0.0.0.15 host 10.0.4.38
+ permit icmp 10.16.0.0 0.0.0.15 10.16.0.16 0.0.0.15
+ permit udp any any eq 67
+ exit
+ip access-list extended BANHANG-OUT
+ permit tcp host 10.0.4.38 eq 80 10.16.0.0 0.0.0.15 established
+ permit icmp host 10.0.4.38 10.16.0.0 0.0.0.15
+ permit icmp 10.16.0.16 0.0.0.15 10.16.0.0 0.0.0.15
+ exit
+! ---------- VLAN 20 KDS ----------
+ip access-list extended KDS-IN
+ permit icmp 10.16.0.16 0.0.0.15 10.16.0.0 0.0.0.15
+ permit tcp 10.16.0.16 0.0.0.15 10.0.4.64 0.0.0.63 established
+ permit udp 10.16.0.16 0.0.0.15 eq 3289 10.0.4.64 0.0.0.63
+ permit udp 10.16.0.16 0.0.0.15 eq 3290 10.0.4.64 0.0.0.63
+ exit
+ip access-list extended KDS-OUT
+ permit icmp 10.16.0.0 0.0.0.15 10.16.0.16 0.0.0.15
+ permit tcp 10.0.4.64 0.0.0.63 10.16.0.16 0.0.0.15 eq 22
+ permit tcp 10.0.4.64 0.0.0.63 10.16.0.16 0.0.0.15 eq 80
+ permit tcp 10.0.4.64 0.0.0.63 10.16.0.16 0.0.0.15 eq 3290
+ permit udp 10.0.4.64 0.0.0.63 10.16.0.16 0.0.0.15 eq 3289
+ permit udp 10.0.4.64 0.0.0.63 10.16.0.16 0.0.0.15 eq 3290
+ exit
+! ---------- VLAN 30 CAMERA (NVR 10.16.0.37) ----------
+ip access-list extended CAMERA-IN
+ permit tcp host 10.16.0.37 eq 80 10.0.4.64 0.0.0.63 established
+ permit icmp host 10.16.0.37 10.0.4.64 0.0.0.63
+ exit
+ip access-list extended CAMERA-OUT
+ permit tcp 10.0.4.64 0.0.0.63 host 10.16.0.37 eq 80
+ permit icmp 10.0.4.64 0.0.0.63 host 10.16.0.37
+ exit
+! ---------- VLAN 40 WI-FI KHACH: chi ra Internet ----------
+ip access-list extended KHACH-IN
+ permit udp any any eq 67
+ deny ip any 10.0.0.0 0.255.255.255
+ deny ip any 172.16.0.0 0.15.255.255
+ deny ip any 192.168.0.0 0.0.255.255
+ permit ip 192.168.100.0 0.0.0.255 any
+ exit
+! ---------- VLAN 50 QUAN LY ----------
+ip access-list extended QUANLY-IN
+ permit udp any any eq 67
+ permit udp 10.16.0.48 0.0.0.15 host 10.0.4.36 eq 53
+ permit tcp 10.16.0.48 0.0.0.15 host 10.0.4.36 eq 53
+ permit tcp 10.16.0.48 0.0.0.15 host 10.0.4.38 eq 80
+ ! LUAT KIEM THU: ping, tracert toi may chu
+ permit icmp 10.16.0.48 0.0.0.15 10.0.4.32 0.0.0.15
+ deny ip any 10.0.0.0 0.255.255.255
+ deny ip any 172.16.0.0 0.15.255.255
+ deny ip any 192.168.0.0 0.0.255.255
+ permit ip 10.16.0.48 0.0.0.15 any
+ exit
+ip access-list extended QUANLY-OUT
+ permit tcp any 10.16.0.48 0.0.0.15 established
+ permit udp any eq 53 10.16.0.48 0.0.0.15
+ permit icmp any 10.16.0.48 0.0.0.15
+ exit
+! ---------- VLAN 60 THANH TOAN (EDC): chi toi SAAS ----------
+ip access-list extended THANHTOAN-IN
+ permit ip 10.16.0.64 0.0.0.7 host 192.0.2.130
+ exit
+ip access-list extended THANHTOAN-OUT
+ permit ip host 192.0.2.130 10.16.0.64 0.0.0.7
+ exit
+! ---------- VLAN 99 QUAN TRI ----------
+ip access-list extended QUANTRI-IN
+ permit udp 10.16.0.72 0.0.0.7 host 10.0.4.36 eq 123
+ permit udp 10.16.0.72 0.0.0.7 host 10.0.4.39 eq 514
+ permit udp 10.16.0.72 0.0.0.7 host 10.0.4.43 eq 29810
+ permit tcp 10.16.0.72 0.0.0.7 host 10.0.4.43 range 29811 29817
+ permit tcp 10.16.0.72 0.0.0.7 eq 22 10.0.4.64 0.0.0.63 established
+ permit udp 10.16.0.72 0.0.0.7 eq 161 host 10.0.4.39
+ permit icmp 10.16.0.72 0.0.0.7 10.0.4.64 0.0.0.63
+ exit
+ip access-list extended QUANTRI-OUT
+ permit udp host 10.0.4.36 eq 123 10.16.0.72 0.0.0.7
+ permit udp host 10.0.4.43 10.16.0.72 0.0.0.7
+ permit tcp host 10.0.4.43 10.16.0.72 0.0.0.7 established
+ permit tcp 10.0.4.64 0.0.0.63 10.16.0.72 0.0.0.7 eq 22
+ permit udp host 10.0.4.39 10.16.0.72 0.0.0.7 eq 161
+ ! LUAT KIEM THU: ping tu may IT
+ permit icmp 10.0.4.64 0.0.0.63 10.16.0.72 0.0.0.7
+ exit
+! ---------- Gan ACL vao subinterface ----------
+interface GigabitEthernet0/1.10
+ ip access-group BANHANG-IN in
+ ip access-group BANHANG-OUT out
+interface GigabitEthernet0/1.20
+ ip access-group KDS-IN in
+ ip access-group KDS-OUT out
+interface GigabitEthernet0/1.30
+ ip access-group CAMERA-IN in
+ ip access-group CAMERA-OUT out
+interface GigabitEthernet0/1.40
+ ip access-group KHACH-IN in
+interface GigabitEthernet0/1.50
+ ip access-group QUANLY-IN in
+ ip access-group QUANLY-OUT out
+interface GigabitEthernet0/1.60
+ ip access-group THANHTOAN-IN in
+ ip access-group THANHTOAN-OUT out
+interface GigabitEthernet0/1.99
+ ip access-group QUANTRI-IN in
+ ip access-group QUANTRI-OUT out
+ exit
+end
+write memory

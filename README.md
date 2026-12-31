@@ -4,6 +4,15 @@ Mô hình mô phỏng mạng doanh nghiệp WAN/LAN cho chuỗi cửa hàng **Hi
 
 Toàn bộ giao thức định tuyến, mã hóa đường hầm, dự phòng, tường lửa, QoS và dịch vụ mạng đều chạy trên **container Linux thật** (`highlands-node:latest`), kiểm chứng bằng **14 kịch bản thực nghiệm (KB1–KB14)** và lưu minh chứng bằng **ảnh chụp màn hình terminal chạy thực tế**.
 
+Repo gồm hai phần mô phỏng của cùng một thiết kế:
+
+| Phần | Vị trí | Dùng để |
+|---|---|---|
+| **Docker + Containerlab / GNS3** | thư mục gốc, `docker/`, `scripts/` | Chạy KB1–KB14, đo tốc độ, độ trễ, thời gian phục hồi và quy mô 1.007 cửa hàng |
+| **Cisco Packet Tracer 9.0.1** | [`packet-tracer/`](packet-tracer/README.md) | Kiểm tra cấu hình Cisco IOS với KB1–KB13 trên mô hình thu gọn 4 cửa hàng |
+
+Các mục dưới đây hướng dẫn phần Docker. Phần Cisco có hướng dẫn riêng tại [packet-tracer/README.md](packet-tracer/README.md).
+
 ---
 
 ## 1. Kiến trúc & Công nghệ sử dụng
@@ -24,6 +33,7 @@ Toàn bộ giao thức định tuyến, mã hóa đường hầm, dự phòng, t
 
 ```text
 highlands-wan-lab/
+├── packet-tracer/                          # Mô phỏng Cisco Packet Tracer: file .pkt, cấu hình, hướng dẫn, kết quả
 ├── docker/
 │   ├── Dockerfile                          # Image highlands-node:latest (FRR, strongSwan, Keepalived, nftables, tc, iperf3...)
 │   └── entrypoint.sh                       # Khởi động nền container
@@ -43,7 +53,13 @@ highlands-wan-lab/
 │   ├── 11_provision_gns3_full_services.py  # Nạp đầy đủ dịch vụ vào các container GNS3
 │   ├── run_real_console_kb.py              # Chạy từng kịch bản KB1–KB14 trực tiếp trên terminal với đầu ra CLI thật
 │   ├── capture_14_real_consoles.ps1        # Mở Windows Terminal thật và chụp ảnh màn hình từng kịch bản KB1–KB14
-│   └── verify_gns3_live.sh                 # Kiểm tra nhanh trạng thái GNS3 Live
+│   ├── verify_gns3_live.sh                 # Kiểm tra nhanh trạng thái GNS3 Live
+│   ├── run_single_kb.py                    # Chạy một kịch bản trên GNS3 (giao diện gọi file này)
+│   ├── test_all_gns3_kb.py                 # Chạy lần lượt KB1 → KB14 trên GNS3 và in bảng tổng hợp
+│   └── clean_guest_ospf.py                 # Chặn mạng Wi-Fi khách 192.168.100.0/24 khỏi OSPF trên GNS3
+├── highlands_scenario_runner_gui.py        # Giao diện chạy kịch bản trên Windows (cần GNS3 đang chạy)
+├── RUN_SCENARIO_RUNNER.bat                 # Mở giao diện, có cửa sổ lệnh
+├── CHAY_KICH_BAN_GNS3.bat                  # Mở giao diện, không có cửa sổ lệnh
 ├── logs/                                   # Log kết quả đo thực tế dạng JSON và log chụp terminal
 ├── screenshots/
 │   └── real_console/                       # 14 ảnh chụp màn hình Windows Terminal chạy thực tế (KB01 → KB14)
@@ -189,6 +205,8 @@ Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_
 | **KB12** | Khả năng chịu tải & QoS `TH-A → TH-E` (`iperf3` + `tc HTB`) | **PASS** | [KB12_real_console.png](screenshots/real_console/KB12_real_console.png) |
 | **KB13** | 18 / 24 / 30 máy Wi-Fi khách cùng tải (Trước fix → Sau fix 50M/18M) | **PASS** | [KB13_real_console.png](screenshots/real_console/KB13_real_console.png) |
 | **KB14** | Kiểm chứng tải OSPF quy mô thật **850 → +157 = 1.007 cửa hàng** | **PASS** | [KB14_real_console.png](screenshots/real_console/KB14_real_console.png) |
+
+> **Lưu ý KB12:** tiêu chí "P95 tăng ≤ 20%" chỉ được script kiểm tra ở TH-E. Ở TH-C, P95 của giao dịch POS tăng từ 3,33 ms lên 5,90 ms (+77%), vượt mức 20%, dù giá trị tuyệt đối vẫn thấp và không có giao dịch lỗi (`logs/kb12_kb13_scale.json`).
 
 ### Một số ảnh chụp Terminal tiêu biểu
 
