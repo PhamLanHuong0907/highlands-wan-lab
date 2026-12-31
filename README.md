@@ -201,10 +201,10 @@ Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_
 | Thứ tự / Mã | Nội dung kiểm thử | Quy mô nền | Kết quả | Ảnh chụp Terminal thực tế |
 |---|---|---|---|---|
 | **00 (INIT)** | Thiết lập ban đầu **850 cửa hàng** (Bắc 300, Trung 275, Nam 275) | 850 CH | **PASS** | [00_INIT_850_real_console.png](screenshots/real_console/00_INIT_850_real_console.png) |
-| **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (4/4 CH, 8/8 VPN, 3 `/14`) | 850 → +1 CH | **PASS** | [KB11_real_console.png](screenshots/real_console/KB11_real_console.png) |
+| **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (4/4 CH, 8/8 VPN, 3 `/14`) | 850 → +1 CH | **PASS** | [Phần 1](screenshots/real_console/KB11_real_console.png) · [Phần 2 (cuối)](screenshots/real_console/KB11_part2_real_console.png) |
 | **KB14** | Mở rộng sống **+157 cửa hàng** lên tổng **1.007 cửa hàng** (`EDGE1=1.050`, `CORE1=37`) | **850 → 1.007 CH** | **PASS** | [KB14_real_console.png](screenshots/real_console/KB14_real_console.png) |
-| **KB01** | Mạng nội bộ `CH-HN001` (7 VLAN, DHCP) & chịu lỗi đứt cáp WAN | **1.007 CH** | **PASS** | [KB01_real_console.png](screenshots/real_console/KB01_real_console.png) |
-| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (**1.007/1.007 CH** thông Server 3) | **1.007 CH** | **PASS** | [KB02_real_console.png](screenshots/real_console/KB02_real_console.png) |
+| **KB01** | Mạng nội bộ `CH-HN001` (7 VLAN, DHCP) & chịu lỗi đứt cáp WAN | **1.007 CH** | **PASS** | [Phần 1](screenshots/real_console/KB01_real_console.png) · [Phần 2 (cuối)](screenshots/real_console/KB01_part2_real_console.png) |
+| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (**1.007/1.007 CH** thông Server 3) | **1.007 CH** | **PASS** | [Phần 1](screenshots/real_console/KB02_real_console.png) · [Phần 2 (cuối)](screenshots/real_console/KB02_part2_real_console.png) |
 | **KB03** | OSPF đa vùng (10/10 FULL gồm `tun901–903`) & tổng hợp tuyến `/14` | **1.007 CH** | **PASS** | [KB03_real_console.png](screenshots/real_console/KB03_real_console.png) |
 | **KB04** | Local breakout NAT (SaaS) & VPN giữ IP gốc (Server 3) | **1.007 CH** | **PASS** | [KB04_real_console.png](screenshots/real_console/KB04_real_console.png) |
 | **KB05** | Dự phòng sự cố EDGE1 / ISP1 (`tun901`) / ISP2 / EDGE2 (`≤ 60s`) | **1.007 CH** | **PASS** | [KB05_real_console.png](screenshots/real_console/KB05_real_console.png) |
@@ -220,8 +220,8 @@ Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_
 
 ### Một số ảnh chụp Terminal tiêu biểu
 
-#### KB02 — GRE over IPsec AES-256 & POS → Server 3 (3 miền)
-![KB02 Real Console](screenshots/real_console/KB02_real_console.png)
+#### KB02 — GRE over IPsec AES-256 & Kiểm chứng 1.007/1.007 cửa hàng thông Server 3
+![KB02 Real Console Part 2](screenshots/real_console/KB02_part2_real_console.png)
 
 #### KB08 — Ma trận phân quyền bảo mật 23 luồng & Tunnel ACL
 ![KB08 Real Console](screenshots/real_console/KB08_real_console.png)

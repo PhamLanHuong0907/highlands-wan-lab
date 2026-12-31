@@ -1,17 +1,17 @@
-START CONTAINERLAB 850->1007 FULL SUITE (15 REAL TERMINAL SCREENSHOTS)
-INIT_850: rc=0 FILE=00_INIT_850_real_console.png CAPTURED=1468x910 ok=True
-KB11: rc=0 FILE=KB11_real_console.png CAPTURED=1468x910 ok=True
-KB14: rc=0 FILE=KB14_real_console.png CAPTURED=1468x910 ok=True
-KB01: rc=0 FILE=KB01_real_console.png CAPTURED=1468x910 ok=True
-KB02: rc=0 FILE=KB02_real_console.png CAPTURED=1468x910 ok=True
-KB03: rc=0 FILE=KB03_real_console.png CAPTURED=1468x910 ok=True
-KB04: rc=0 FILE=KB04_real_console.png CAPTURED=1468x910 ok=True
-KB05: rc=0 FILE=KB05_real_console.png CAPTURED=1468x910 ok=True
-KB06: rc=0 FILE=KB06_real_console.png CAPTURED=1468x910 ok=True
-KB07: rc=0 FILE=KB07_real_console.png CAPTURED=1468x910 ok=True
-KB08: rc=0 FILE=KB08_real_console.png CAPTURED=1468x910 ok=True
-KB09: rc=0 FILE=KB09_real_console.png CAPTURED=1468x910 ok=True
-KB10: rc=0 FILE=KB10_real_console.png CAPTURED=1468x910 ok=True
-KB12: rc=0 FILE=KB12_real_console.png CAPTURED=1468x910 ok=True
-KB13: rc=0 FILE=KB13_real_console.png CAPTURED=1468x910 ok=True
+﻿START CONTAINERLAB 850->1007 FULL SUITE (15 SCENARIOS + AUTO SCROLL CAPTURE)
+INIT_850: rc=0 LINES=40 FILE=00_INIT_850_real_console.png CAPTURED=1535x947 ok=True
+KB11: rc=0 LINES=45 FILE=KB11_real_console.png CAPTURED=1535x947 ok=True
+KB14: rc=0 LINES=26 FILE=KB14_real_console.png CAPTURED=1535x947 ok=True
+KB01: rc=0 LINES=43 FILE=KB01_real_console.png CAPTURED=1535x947 ok=True
+KB02: rc=0 LINES=43 FILE=KB02_real_console.png CAPTURED=1535x947 ok=True
+KB03: rc=0 LINES=26 FILE=KB03_real_console.png CAPTURED=1535x947 ok=True
+KB04: rc=0 LINES=32 FILE=KB04_real_console.png CAPTURED=1535x947 ok=True
+KB05: rc=0 LINES=27 FILE=KB05_real_console.png CAPTURED=1535x947 ok=True
+KB06: rc=0 LINES=23 FILE=KB06_real_console.png CAPTURED=1535x947 ok=True
+KB07: rc=0 LINES=27 FILE=KB07_real_console.png CAPTURED=1535x947 ok=True
+KB08: rc=0 LINES=21 FILE=KB08_real_console.png CAPTURED=1535x947 ok=True
+KB09: rc=0 LINES=23 FILE=KB09_real_console.png CAPTURED=1535x947 ok=True
+KB10: rc=0 LINES=27 FILE=KB10_real_console.png CAPTURED=1535x947 ok=True
+KB12: rc=0 LINES=20 FILE=KB12_real_console.png CAPTURED=1535x947 ok=True
+KB13: rc=0 LINES=21 FILE=KB13_real_console.png CAPTURED=1535x947 ok=True
 DONE: 15/15 PASS

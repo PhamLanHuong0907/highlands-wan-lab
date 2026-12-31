@@ -134,8 +134,8 @@ Hệ thống được kiểm thử toàn diện qua **14 kịch bản** bao ph�
 Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Windows Terminal** (`1468×910`) khi thực thi lệnh thật trên 40 container Docker theo trình tự **850 → mở rộng +157 = 1.007 cửa hàng**, sau đó chạy toàn bộ `KB01`–`KB13` trên nền **1.007 cửa hàng** (`screenshots/real_console/`):
 
 - **Hình 5.0**: INIT-850 — Thiết lập ban đầu 850 cửa hàng (Bắc 300, Trung 275, Nam 275) — `screenshots/real_console/00_INIT_850_real_console.png`
-- **Hình 5.1**: KB01 — Mạng nội bộ `CH-HN001` (7 VLAN) & chịu lỗi đứt cáp WAN (nền 1.007 CH) — `screenshots/real_console/KB01_real_console.png`
-- **Hình 5.2**: KB02 — GRE over IPsec AES-256 & POS → Server 3 (3 miền) — `screenshots/real_console/KB02_real_console.png`
+- **Hình 5.1**: KB01 — Mạng nội bộ `CH-HN001` (7 VLAN) & chịu lỗi đứt cáp WAN (nền 1.007 CH) — `screenshots/real_console/KB01_real_console.png`, `screenshots/real_console/KB01_part2_real_console.png`
+- **Hình 5.2**: KB02 — GRE over IPsec AES-256 & **1.007/1.007 cửa hàng** thông Server 3 — `screenshots/real_console/KB02_real_console.png`, `screenshots/real_console/KB02_part2_real_console.png`
 - **Hình 5.3**: KB03 — OSPF đa vùng & tổng hợp tuyến `/14` — `screenshots/real_console/KB03_real_console.png`
 - **Hình 5.4**: KB04 — Local breakout NAT & VPN giữ IP gốc — `screenshots/real_console/KB04_real_console.png`
 - **Hình 5.5**: KB05 — Dự phòng sự cố EDGE1 / ISP1 / ISP2 / EDGE2 — `screenshots/real_console/KB05_real_console.png`
@@ -144,7 +144,7 @@ Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Wi
 - **Hình 5.8**: KB08 — Ma trận phân quyền 23/23 luồng + bộ đếm ACL — `screenshots/real_console/KB08_real_console.png`
 - **Hình 5.9**: KB09 — Kiểm soát quyền quản trị SSH (7/7) & cổng trống `DOWN` — `screenshots/real_console/KB09_real_console.png`
 - **Hình 5.10**: KB10 — Giám sát tập trung NTP, Syslog 4/4, SNMP + ACL 5/5 — `screenshots/real_console/KB10_real_console.png`
-- **Hình 5.11**: KB11 — Mở rộng sống `CH-HN300` (8/8 VPN AES-256, giữ nguyên 3 `/14`) — `screenshots/real_console/KB11_real_console.png`
+- **Hình 5.11**: KB11 — Mở rộng sống `CH-HN300` (8/8 VPN AES-256, giữ nguyên 3 `/14`) — `screenshots/real_console/KB11_real_console.png`, `screenshots/real_console/KB11_part2_real_console.png`
 - **Hình 5.12**: KB12 — Khả năng chịu tải & QoS `TH-A → TH-E` — `screenshots/real_console/KB12_real_console.png`
 - **Hình 5.13**: KB13 — 18 / 24 / 30 máy Wi-Fi khách (Trước & Sau Fix 50M/18M) — `screenshots/real_console/KB13_real_console.png`
 - **Hình 5.14**: KB14 — Tải OSPF quy mô 850 → 1.007 cửa hàng — `screenshots/real_console/KB14_real_console.png`
@@ -179,21 +179,21 @@ powershell -ExecutionPolicy Bypass -File .\scripts\capture_14_real_consoles.ps1
 
 | Mã KB | Nội dung kiểm thử | Kết quả đo thực tế trên Lab (Containerlab Docker — Nền 1.007 CH) | Yêu cầu đạt (đồng bộ 1.007 CH) | Đánh giá |
 |---|---|---|---|---|
-| **INIT-850** | Thiết lập ban đầu **850 cửa hàng** | `40/40` container `Up`; bơm sẵn 850 CH (Bắc 300, Trung 275, Nam 275) hội tụ **`9,85s`**; `EDGE1 = 892` tuyến, `CORE1 = 37` tuyến (`3` `/14`) | Đủ 850 CH trên OSPF; `CORE1` chỉ `3` `/14` | **Đạt** |
+| **INIT-850** | Thiết lập ban đầu **850 cửa hàng** | `40/40` container `Up`; bơm sẵn 850 CH (Bắc 300, Trung 275, Nam 275) hội tụ **`11,83s`**; `EDGE1 = 892` tuyến, `CORE1 = 37` tuyến (`3` `/14`) | Đủ 850 CH trên OSPF; `CORE1` chỉ `3` `/14` | **Đạt** |
 | **KB11** | Mở rộng sống `CH-HN300` (trên nền 850 CH) | Kích hoạt sống `CH-HN300` không đổi IP cũ; `4/4` điểm đại diện thông Server 3 (`851/851` CH); `8/8` phiên VPN AES-256; `CORE1` giữ nguyên `3` `/14` | `851/851` CH (`4/4` đại diện), `8/8` VPN, `3` `/14` | **Đạt** |
-| **KB14** | Mở rộng sống **+157 → 1.007 cửa hàng** & tải OSPF | Bơm `+157` CH (`850 → 1.007 CH`) hội tụ **`9,81s`**; `EDGE1: 893 → 1.050` tuyến; `CORE1: 37 → 37` tuyến (không đổi, chỉ `3` `/14`); `ospfd RSS = 8.148 KB`, CPU `0,1%`; RTT `0,275 ms` | `0` trùng IP; **1.007/1.007 CH**; không rò `/24` vào Area 0 | **Đạt** |
-| **KB1** | Mạng nội bộ cửa hàng & đứt cáp (nền **1.007 CH**) | 7/7 VLAN + native 999; `PC-NEW` nhận DHCP `.6–.14/28`; ngắt WAN `eth1` LAN vẫn `4/4`; phục hồi WAN sau **`3,71s`** | LAN chạy khi đứt WAN; phục hồi `≤ 60s`; không ảnh hưởng `1.006` CH khác | **Đạt** |
+| **KB14** | Mở rộng sống **+157 → 1.007 cửa hàng** & tải OSPF | Bơm `+157` CH (`850 → 1.007 CH`) hội tụ **`8,08s`**; `EDGE1: 893 → 1.050` tuyến; `CORE1: 37 → 37` tuyến (không đổi, chỉ `3` `/14`); `ospfd RSS = 8.496 KB`, CPU `0,1%`; RTT `0,278 ms` | `0` trùng IP; **1.007/1.007 CH**; không rò `/24` vào Area 0 | **Đạt** |
+| **KB1** | Mạng nội bộ cửa hàng & đứt cáp (nền **1.007 CH**) | 7/7 VLAN + native 999; `PC-NEW` nhận DHCP `.8/28`; ngắt WAN `eth1` LAN vẫn `4/4`; phục hồi WAN sau **`0,20s`** | LAN chạy khi đứt WAN; phục hồi `≤ 60s`; không ảnh hưởng `1.006` CH khác | **Đạt** |
 | **KB2** | GRE over IPsec AES-256 & POS → Server 3 (**1.007 CH**) | **1.007/1.007 cửa hàng** (Bắc 357, Trung 325, Nam 325) thông Server 3 qua IPsec ESP `AES_CBC-256/HMAC_SHA2_256`; 4/4 POS đại diện (`HN001`, `DN001`, `HCM001`, `HN300`) đạt `100/100` + HTTP 200; bộ đếm XFRM tăng thật | **1.007/1.007 CH** đạt `100%`, mã hóa AES-256, bộ đếm XFRM tăng | **Đạt** |
 | **KB3** | OSPF & tổng hợp tuyến (nền **1.007 CH**) | `EDGE1`/`EDGE2` **10/10 neighbor FULL** (đủ `tun901–903` & `tun10300`); `EDGE1 = 1.050` tuyến (**1.007 CH**); `CORE1 = 37` tuyến (chỉ `3` `/14`); CH chỉ nhận `10.0.0.0/16`; `192.168.100.0/24` không vào OSPF | 10/10 FULL; `1.007` CH tại EDGE; `3` `/14` tại CORE; không lọt mạng khách | **Đạt** |
 | **KB4** | Local breakout & NAT (nền **1.007 CH**) | `LAPTOP-HN001` → SAAS đi thẳng ISP (`192.0.2.2`), log SAAS ghi IP NAT `192.0.2.1`; → Server 3 qua `Tunnel0` (`10.250.0.1`), giữ IP gốc `10.16.0.x` | 2/2 tuyến đúng đường, đúng NAT | **Đạt** |
-| **KB5** | Hỏng EDGE1 / ISP1 / ISP2 / EDGE2 (nền **1.007 CH**) | **(a)** Tắt & bật `EDGE1`: **`10,61s`**; **(b)** Ngắt `ISP1`: **`10,79s`**, chiều về `EDGE1 → tun901 (+35 pkts) → EDGE2`; **(c)** Ngắt `ISP2`: **`1,93s`**; **(d)** Tắt `EDGE2`: **`1,64s`** | 4/4 sự cố phục hồi `≤ 60s`; chiều về qua `Tunnel901`; **1.007/1.007 CH** thông suốt | **Đạt (4/4)** |
-| **KB6** | Hỏng đơn lẻ `Tunnel0` tại `CH-HN001` (nền **1.007 CH**) | Phục hồi **`0,23s`** qua `Tunnel1`; `EDGE1` định tuyến về qua **`tun901` (`+20 pkts`)**; các cửa hàng còn lại (`POS-DN001`: `5/5`, `POS-HCM001`: `5/5`) không gián đoạn | Phục hồi `≤ 60s`; **1.006 CH còn lại** không ảnh hưởng | **Đạt** |
-| **KB7** | LAN trụ sở & HSRP(VRRP)/STP (nền **1.007 CH**) | **(a)** DHCP Relay 3/3 VLAN; **(b)** Tắt `DIST1` → `DIST2` Active **`7,36s`**; **(c)** Ngắt 2 uplink `DIST1` → `DIST2` Active **`0,21s`**; **(d)** Tắt `CORE1` → `CORE2` Active `10.0.4.33` **`3,58s`** | 4/4 đạt, phục hồi `≤ 60s` | **Đạt (4/4)** |
+| **KB5** | Hỏng EDGE1 / ISP1 / ISP2 / EDGE2 (nền **1.007 CH**) | **(a)** Tắt & bật `EDGE1`: **`10,91s`**; **(b)** Ngắt `ISP1`: **`10,86s`**, chiều về `EDGE1 → tun901 (+30 pkts) → EDGE2`; **(c)** Ngắt `ISP2`: **`2,00s`**; **(d)** Tắt `EDGE2`: **`1,74s`** | 4/4 sự cố phục hồi `≤ 60s`; chiều về qua `Tunnel901`; **1.007/1.007 CH** thông suốt | **Đạt (4/4)** |
+| **KB6** | Hỏng đơn lẻ `Tunnel0` tại `CH-HN001` (nền **1.007 CH**) | Phục hồi **`0,27s`** qua `Tunnel1`; `EDGE1` định tuyến về qua **`tun901` (`+22 pkts`)**; **1.006 CH còn lại** (`DN001`: `5/5`, `HCM001`: `5/5`, `HN300`: `5/5`) không gián đoạn | Phục hồi `≤ 60s`; **1.006 CH còn lại** không ảnh hưởng | **Đạt** |
+| **KB7** | LAN trụ sở & HSRP(VRRP)/STP (nền **1.007 CH**) | **(a)** DHCP Relay 3/3 VLAN; **(b)** Tắt `DIST1` → `DIST2` Active **`8,87s`**; **(c)** Ngắt 2 uplink `DIST1` → `DIST2` Active **`1,69s`**; **(d)** Tắt `CORE1` → `CORE2` Active `10.0.4.33` **`3,72s`** | 4/4 đạt, phục hồi `≤ 60s` | **Đạt (4/4)** |
 | **KB8** | Ma trận phân quyền 23 luồng (nền **1.007 CH**) | **7/7** luồng Cho phép thành công; **16/16** luồng Chặn bị drop hoàn toàn (gồm **KB8.22** `EDGE1` Tunnel ACL `hits=3` chặn liên cửa hàng 3 vùng `/14` và **KB8.23** chặn Ping/SSH từ SAAS vào Public IP) | **23/23** đúng chính sách trên toàn dải **1.007 CH**, bộ đếm ACL tăng | **Đạt (23/23)** |
 | **KB9** | Kiểm soát quyền quản trị SSH (nền **1.007 CH**) | `PC-IT` SSH thành công `CH-HN001` & `SW-HN001`; `PC-NV1`/Khách SSH bị chặn; Telnet/HTTP bị chặn; cổng `eth15` trạng thái `DOWN` | **7/7** đúng chính sách | **Đạt (7/7)** |
 | **KB10** | Giám sát NTP, Syslog, SNMP+ACL (nền **1.007 CH**) | NTP `chrony` đồng bộ `10.0.4.36`; Syslog Server 4 thu **4/4 sự kiện** `LINK-3-UPDOWN`; SNMP đọc thật **5/5 router** đại diện và **chặn truy vấn trái phép từ `PC-NV1`** | NTP + 4/4 Syslog + 5/5 SNMP có ACL | **Đạt** |
-| **KB12** | Chịu tải & QoS `TH-A → TH-E` (nền **1.007 CH**) | Guest `9,62 Mbps ≤ 10 Mbps`; WAN đỉnh `48,8% ≤ 80%`; ERP RTT `26,83 ms < 150 ms`; POS lỗi **`0`** | Đạt toàn bộ chỉ tiêu QoS | **Đạt** |
-| **KB13** | 18 / 24 / 30 máy khách Wi-Fi (nền **1.007 CH**) | `30/30` DHCP; Trước Fix (30M/10M): `0,495 / 0,342 / 0,262 Mbps/máy` (FAIL); Sau Fix (50M/18M + `fq_codel`): **`0,874 / 0,677 / 0,506 Mbps/máy`**, WAN `49,4–51,5%`, POS lỗi **`0`** | `30/30` DHCP; `≥ 0,50 Mbps/máy`; WAN `≤ 80%`; POS lỗi `0` | **Đạt (sau Fix)** |
+| **KB12** | Chịu tải & QoS `TH-A → TH-E` (nền **1.007 CH**) | Guest `9,61 Mbps ≤ 10 Mbps`; WAN đỉnh `48,8% ≤ 80%`; ERP RTT `27,83 ms < 150 ms`; POS lỗi **`0`** | Đạt toàn bộ chỉ tiêu QoS | **Đạt** |
+| **KB13** | 18 / 24 / 30 máy khách Wi-Fi (nền **1.007 CH**) | `30/30` DHCP; Trước Fix (30M/10M): `0,495 / 0,327 / 0,301 Mbps/máy` (FAIL); Sau Fix (50M/18M + `fq_codel`): **`0,874 / 0,692 / 0,524 Mbps/máy`**, WAN `50,4–52,2%`, POS lỗi **`0`** | `30/30` DHCP; `≥ 0,50 Mbps/máy`; WAN `≤ 80%`; POS lỗi `0` | **Đạt (sau Fix)** |
 
 ### 5.6.2. Chi tiết kết quả thực đo KB12 (`TH-A → TH-E`, WAN 30 Mbps)
 

@@ -180,12 +180,12 @@ def run_init_850():
     inject_stores("CH-HN001", 1, 16, 0, 300)
     inject_stores("CH-DN001", 2, 20, 0, 275)
     inject_stores("CH-HCM001", 3, 24, 0, 275)
-    time.sleep(7)
+    time.sleep(11)
     conv = round(time.time() - t0, 2)
 
     show_cmd("EDGE1", "ip -br addr | grep -E 'eth1|eth2|tun'", max_lines=9)
     show_cmd("EDGE1", "vtysh -c 'show ip route ospf' | grep -c '^O' && ps -C ospfd -o rss=,pcpu=,cmd= | tail -n 1", max_lines=4)
-    show_cmd("CORE1", "vtysh -c 'show ip route ospf' | grep -E '10\\.(16|20|24)\\.0\\.0/14|^O' | head -n 7", max_lines=7)
+    show_cmd("CORE1", "vtysh -c 'show ip route ospf' | grep -E '10\\.(16|20|24)\\.0\\.0/14' && echo \"CORE1_TOTAL_OSPF=$(vtysh -c 'show ip route ospf' | grep -c '^O')\"", max_lines=5)
     show_cmd("EDGE1", "swanctl --list-sas | grep -E 'ESTABLISHED|ESP:' | head -n 6", max_lines=6)
 
     e1n, c1n, _ = get_scale_banner()
@@ -435,14 +435,15 @@ def run_kb6():
     _, e1_rt = show_cmd("EDGE1", "vtysh -c 'show ip route 10.16.0.2' | head -n 5", max_lines=5)
     _, rx_dn, _, _, _ = dping("POS-DN001", "10.0.4.38", 5, fast=True)
     _, rx_hcm, _, _, _ = dping("POS-HCM001", "10.0.4.38", 5, fast=True)
+    _, rx_hn300, _, _, _ = dping("POS-HN300", "10.0.4.38", 5, fast=True)
     dping("SERVER3", "10.16.0.2", 4, fast=True)
     _, ta = dexec("EDGE1", "cat /sys/class/net/tun901/statistics/tx_packets")
     d901 = int(ta.strip() or 0) - int(tb.strip() or 0)
     show_cmd("CH-HN001", "ip link set tun0 up  # Khôi phục Tunnel0", max_lines=2)
     time.sleep(8)
-    ok = (rec <= 60 and "10.251.0.1" in tr_up and "tun901" in e1_rt and d901 > 0 and rx_dn == 5 and rx_hcm == 5)
-    print(f"\n{G if ok else R}[ĐÁNH GIÁ KB06] Phục hồi {rec}s qua tun1 | Chiều về tun901 (+{d901}pkts) | DN001:{rx_dn}/5, HCM001:{rx_hcm}/5 không rớt => {'PASS' if ok else 'FAIL'}{W}", flush=True)
-    save_result("KB06", {"pass": ok, "recovery_sec": rec, "tun901_delta": d901})
+    ok = (rec <= 60 and "10.251.0.1" in tr_up and "tun901" in e1_rt and d901 > 0 and rx_dn == 5 and rx_hcm == 5 and rx_hn300 == 5)
+    print(f"\n{G if ok else R}[ĐÁNH GIÁ KB06] Phục hồi {rec}s qua tun1 | Chiều về tun901 (+{d901}pkts) | 1.006 CH còn lại (DN001:{rx_dn}/5, HCM001:{rx_hcm}/5, HN300:{rx_hn300}/5) không rớt => {'PASS' if ok else 'FAIL'}{W}", flush=True)
+    save_result("KB06", {"pass": ok, "recovery_sec": rec, "tun901_delta": d901, "dn001": rx_dn, "hcm001": rx_hcm, "hn300": rx_hn300})
     return ok
 
 

@@ -3,7 +3,7 @@
     "pass": true,
     "edge1_routes": 892,
     "core1_routes": 37,
-    "conv_sec": 9.35
+    "conv_sec": 11.83
   },
   "KB11": {
     "pass": true,
@@ -17,13 +17,13 @@
     "edge1_1007": 1050,
     "core1_850": 37,
     "core1_1007": 37,
-    "conv_sec": 9.67,
-    "rtt_ms": 0.393,
-    "ospfd_mem": "132  8676  0.1       02:02 /usr/lib/frr/ospfd -d -A 127.0.0.1"
+    "conv_sec": 8.08,
+    "rtt_ms": 0.278,
+    "ospfd_mem": "134  8496  0.1       02:11 /usr/lib/frr/ospfd -d -A 127.0.0.1"
   },
   "KB01": {
     "pass": true,
-    "recovery_sec": 3.71,
+    "recovery_sec": 0.2,
     "dhcp_ok": true
   },
   "KB02": {
@@ -33,17 +33,17 @@
       "CH-HN001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 233
+        "xfrm_delta": 214
       },
       "CH-DN001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 214
+        "xfrm_delta": 215
       },
       "CH-HCM001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 219
+        "xfrm_delta": 210
       },
       "CH-HN300": {
         "rx": 100,
@@ -64,22 +64,25 @@
   },
   "KB05": {
     "pass": true,
-    "rec_a": 10.61,
-    "rec_b": 10.79,
-    "tun901_delta": 35,
-    "rec_c": 1.93,
-    "rec_d": 1.64
+    "rec_a": 10.91,
+    "rec_b": 10.86,
+    "tun901_delta": 30,
+    "rec_c": 2.0,
+    "rec_d": 1.74
   },
   "KB06": {
     "pass": true,
-    "recovery_sec": 0.23,
-    "tun901_delta": 20
+    "recovery_sec": 0.27,
+    "tun901_delta": 22,
+    "dn001": 5,
+    "hcm001": 5,
+    "hn300": 5
   },
   "KB07": {
     "pass": true,
-    "rec_b": 7.36,
-    "rec_c": 0.21,
-    "rec_d": 3.58
+    "rec_b": 8.87,
+    "rec_c": 1.69,
+    "rec_d": 3.72
   },
   "KB08": {
     "pass": true,
@@ -98,9 +101,9 @@
   },
   "KB12": {
     "pass": true,
-    "guest_b": 9.62,
+    "guest_b": 9.61,
     "wan_peak_d": 48.8,
-    "erp_rtt_e": 26.83,
+    "erp_rtt_e": 27.83,
     "pos_fails": 0
   },
   "KB13": {
@@ -113,13 +116,13 @@
         0
       ],
       "24": [
-        8.2,
-        0.342,
+        7.85,
+        0.327,
         0
       ],
       "30": [
-        7.86,
-        0.262,
+        8.73,
+        0.301,
         0
       ]
     },
@@ -131,16 +134,16 @@
         50.5
       ],
       "24": [
-        16.25,
-        0.677,
+        16.6,
+        0.692,
         0,
-        51.5
+        52.2
       ],
       "30": [
-        15.19,
-        0.506,
+        15.72,
+        0.524,
         0,
-        49.4
+        50.4
       ]
     }
   }
