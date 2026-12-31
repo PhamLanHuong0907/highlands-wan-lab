@@ -3,7 +3,7 @@
     "pass": true,
     "edge1_routes": 892,
     "core1_routes": 37,
-    "conv_sec": 9.85
+    "conv_sec": 9.35
   },
   "KB11": {
     "pass": true,
@@ -17,9 +17,9 @@
     "edge1_1007": 1050,
     "core1_850": 37,
     "core1_1007": 37,
-    "conv_sec": 9.81,
-    "rtt_ms": 0.275,
-    "ospfd_mem": "134  8148  0.1       02:09 /usr/lib/frr/ospfd -d -A 127.0.0.1"
+    "conv_sec": 9.67,
+    "rtt_ms": 0.393,
+    "ospfd_mem": "132  8676  0.1       02:02 /usr/lib/frr/ospfd -d -A 127.0.0.1"
   },
   "KB01": {
     "pass": true,
@@ -28,21 +28,27 @@
   },
   "KB02": {
     "pass": true,
+    "stores_reachable": "1007/1007",
     "stores": {
       "CH-HN001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 212
+        "xfrm_delta": 233
       },
       "CH-DN001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 221
+        "xfrm_delta": 214
       },
       "CH-HCM001": {
         "rx": 100,
         "http": true,
-        "xfrm_delta": 221
+        "xfrm_delta": 219
+      },
+      "CH-HN300": {
+        "rx": 100,
+        "http": true,
+        "xfrm_delta": 214
       }
     }
   },

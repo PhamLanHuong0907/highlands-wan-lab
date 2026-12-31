@@ -204,7 +204,7 @@ Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_
 | **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (4/4 CH, 8/8 VPN, 3 `/14`) | 850 → +1 CH | **PASS** | [KB11_real_console.png](screenshots/real_console/KB11_real_console.png) |
 | **KB14** | Mở rộng sống **+157 cửa hàng** lên tổng **1.007 cửa hàng** (`EDGE1=1.050`, `CORE1=37`) | **850 → 1.007 CH** | **PASS** | [KB14_real_console.png](screenshots/real_console/KB14_real_console.png) |
 | **KB01** | Mạng nội bộ `CH-HN001` (7 VLAN, DHCP) & chịu lỗi đứt cáp WAN | **1.007 CH** | **PASS** | [KB01_real_console.png](screenshots/real_console/KB01_real_console.png) |
-| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (3 miền) | **1.007 CH** | **PASS** | [KB02_real_console.png](screenshots/real_console/KB02_real_console.png) |
+| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (**1.007/1.007 CH** thông Server 3) | **1.007 CH** | **PASS** | [KB02_real_console.png](screenshots/real_console/KB02_real_console.png) |
 | **KB03** | OSPF đa vùng (10/10 FULL gồm `tun901–903`) & tổng hợp tuyến `/14` | **1.007 CH** | **PASS** | [KB03_real_console.png](screenshots/real_console/KB03_real_console.png) |
 | **KB04** | Local breakout NAT (SaaS) & VPN giữ IP gốc (Server 3) | **1.007 CH** | **PASS** | [KB04_real_console.png](screenshots/real_console/KB04_real_console.png) |
 | **KB05** | Dự phòng sự cố EDGE1 / ISP1 (`tun901`) / ISP2 / EDGE2 (`≤ 60s`) | **1.007 CH** | **PASS** | [KB05_real_console.png](screenshots/real_console/KB05_real_console.png) |

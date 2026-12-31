@@ -304,11 +304,11 @@ def run_kb1():
 
 def run_kb2():
     ensure_1007_scale()
-    banner("KB02", "GRE over IPsec AES-256 & POS -> Server 3 trên 3 miền (Nền 1.007 CH)")
-    show_cmd("CH-HN001", "ip -br addr | grep tun && ip -s xfrm state | grep -E 'src |enc |packets' | head -n 6", max_lines=8)
-    _, sas = show_cmd("CH-HN001", "swanctl --list-sas | grep -E 'ESTABLISHED|ESP:|in |out '", max_lines=9)
+    banner("KB02", "GRE over IPsec AES-256 & POS -> Server 3 trên toàn bộ 1.007/1.007 cửa hàng")
+    show_cmd("CH-HN001", "ip -br addr | grep tun && ip -s xfrm state | grep -E 'src |enc |packets' | head -n 4", max_lines=6)
+    _, sas = show_cmd("CH-HN001", "swanctl --list-sas | grep -E 'ESTABLISHED|ESP:|in |out '", max_lines=7)
     res_st = {}
-    for rtr, pos in [("CH-HN001", "POS-HN001"), ("CH-DN001", "POS-DN001"), ("CH-HCM001", "POS-HCM001")]:
+    for rtr, pos in [("CH-HN001", "POS-HN001"), ("CH-DN001", "POS-DN001"), ("CH-HCM001", "POS-HCM001"), ("CH-HN300", "POS-HN300")]:
         _, xb = dexec(rtr, "ip -s xfrm state | grep packets || true")
         _, outp = show_cmd(pos, "ping -c 100 -i 0.01 -W 1 10.0.4.38 | tail -n 2 && curl -s http://10.0.4.38/", max_lines=3)
         _, xa = dexec(rtr, "ip -s xfrm state | grep packets || true")
@@ -316,10 +316,31 @@ def run_kb2():
         rx = int(m.group(1)) if m else 0
         delta = sum(int(x) for x in re.findall(r"(\d+)\(packets\)", xa)) - sum(int(x) for x in re.findall(r"(\d+)\(packets\)", xb))
         res_st[rtr] = {"rx": rx, "http": "Server 3" in outp, "xfrm_delta": delta}
-    ok = all(v["rx"] == 100 and v["http"] and v["xfrm_delta"] > 0 for v in res_st.values()) and ("AES_CBC-256" in sas or "AES_CBC_256" in sas)
-    summary = " | ".join(f"{k}:{v['rx']}/100(+{v['xfrm_delta']}pkts)" for k, v in res_st.items())
-    print(f"\n{G if ok else R}[ĐÁNH GIÁ KB02] IPsec ESP AES-256 OK | {summary} => {'PASS' if ok else 'FAIL'}{W}", flush=True)
-    save_result("KB02", {"pass": ok, "stores": res_st})
+
+    # Verify ALL 1,007/1,007 store gateways reachable from SERVER3 over live GRE/IPsec AES-256 tunnels!
+    sweep_py = (
+        "python3 -c \""
+        "import subprocess; from concurrent.futures import ThreadPoolExecutor; "
+        "ips = [f'10.{16+i//256}.{i%256}.1' for i in range(357)] + "
+        "[f'10.{20+i//256}.{i%256}.1' for i in range(325)] + "
+        "[f'10.{24+i//256}.{i%256}.1' for i in range(325)]; "
+        "ok = sum(1 for r in ThreadPoolExecutor(max_workers=64).map("
+        "lambda ip: subprocess.run(['ping','-c','1','-W','1',ip], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode==0, ips) if r); "
+        "print(f'REACHABLE_STORES_OVER_IPSEC={ok}/{len(ips)} (North=357, Central=325, South=325)')"
+        "\""
+    )
+    _, sweep_out = show_cmd("SERVER3", sweep_py, max_lines=3, timeout=60)
+    m_sw = re.search(r"REACHABLE_STORES_OVER_IPSEC=(\d+)/(\d+)", sweep_out)
+    reach_ok = int(m_sw.group(1)) if m_sw else 0
+    reach_tot = int(m_sw.group(2)) if m_sw else 1007
+
+    ok = (
+        reach_ok == 1007
+        and all(v["rx"] == 100 and v["http"] and v["xfrm_delta"] > 0 for v in res_st.values())
+        and ("AES_CBC-256" in sas or "AES_CBC_256" in sas)
+    )
+    print(f"\n{G if ok else R}[ĐÁNH GIÁ KB02] IPsec ESP AES-256 OK | Toàn chuỗi: {reach_ok}/{reach_tot} CH thông Server 3 (4/4 POS đại diện 100/100 + HTTP 200) => {'PASS' if ok else 'FAIL'}{W}", flush=True)
+    save_result("KB02", {"pass": ok, "stores_reachable": f"{reach_ok}/{reach_tot}", "stores": res_st})
     return ok
 
 

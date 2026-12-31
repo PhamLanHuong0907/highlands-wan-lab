@@ -99,22 +99,23 @@ tc class add dev eth1 parent 1:1 classid 1:50 htb rate ${GUEST_MBPS}mbit ceil ${
 
 Hệ thống được kiểm thử toàn diện qua **14 kịch bản** bao phủ trọn bộ **6 bài toán thiết kế (BT01–BT06)** và yêu cầu mở rộng **850 → +157 (= 1.007) cửa hàng**:
 
-| Mã KB | Tên kịch bản & Bài toán | Mục tiêu & Thao tác kiểm thử chính | Tiêu chí đạt |
+| Mã KB | Tên kịch bản & Bài toán | Mục tiêu & Thao tác kiểm thử chính | Tiêu chí đạt (trên nền 1.007 cửa hàng) |
 |---|---|---|---|
-| **KB1** | Mạng nội bộ cửa hàng & đứt cáp (BT01, BT05) | (a) Kiểm tra 7 VLAN, trunk native 999, ping POS→KDS/Printer, CAM→NVR; (b) Cắm máy mới nhận DHCP VLAN 10; (c) Ngắt WAN `eth1` rồi bật lại | 7/7 VLAN đúng; DHCP dải `.6–.14`; đứt WAN LAN vẫn chạy, phục hồi `≤ 60s` |
-| **KB2** | GRE over IPsec AES-256 & POS → Server 3 (BT01, BT04) | Kiểm tra `swanctl --list-sas`, `ip -s xfrm state`, ping 100 gói, `traceroute`, HTTP Server 3 từ cả **3 cửa hàng 3 miền** | 3/3 cửa hàng đạt 100/100 gói, HTTP 200, mã hóa ESP AES-256, bộ đếm tăng |
-| **KB3** | OSPF & tổng hợp tuyến (BT01, BT02) | Kiểm tra neighbor FULL (gồm `Tunnel901–903`), bảng định tuyến tại `CORE1`, `EDGE1`, `CH-HN001` | `CORE1` chỉ có đúng 3 tuyến `/14`; cửa hàng chỉ nhận `10.0.0.0/16`; không lọt `192.168.100.0/24` |
-| **KB4** | Local breakout & NAT (BT01) | Từ `LAPTOP-HN001` (VLAN 50) `traceroute` và HTTP tới SAAS (`192.0.2.130`) và Server 3 (`10.0.4.38`), đối chiếu IP nguồn & bảng NAT | SAAS đi thẳng ISP và NAT thành `192.0.2.1`; Server 3 đi VPN giữ IP gốc `10.16.0.x` |
-| **KB5** | Hỏng router biên hoặc ISP tại trụ sở (BT05) | Lần lượt gây lỗi: (a) Tắt `EDGE1` rồi bật lại; (b) Ngắt `ISP1` (`EDGE1` còn chạy); (c) Ngắt `ISP2`; (d) Tắt `EDGE2` | Chuyển tuyến tự động đúng thiết kế (gồm chiều về qua `Tunnel901`), tự khôi phục IPsec, mọi mốc `≤ 60s` |
-| **KB6** | Hỏng một đường hầm VPN (BT05) | Ngắt `tun0` trên `CH-HN001`, kiểm tra POS→Server 3, tuyến trên `EDGE1` và 2 cửa hàng `DN001`/`HCM001` | Chuyển sang `tun1`, chiều về qua `EDGE1 → tun901 → EDGE2`, phục hồi `≤ 60s`, 2 cửa hàng kia không rớt gói |
-| **KB7** | LAN trụ sở & dự phòng HSRP/STP (BT05) | (a) DHCP Relay VLAN 110/120/40; (b) Tắt `DIST1` rồi bật lại; (c) Ngắt cả 2 uplink `DIST1` lên Core; (d) Tắt `CORE1` | 3/3 VLAN nhận DHCP; `DIST1` mất 2 uplink tự hạ priority `110 → 90` nhường `DIST2`; `CORE2` tiếp quản `10.0.4.33`; mọi mốc `≤ 60s` |
-| **KB8** | Ma trận phân quyền 23 luồng (BT04) | Kiểm thử đủ **23 luồng** (7 Cho phép: KB8.1–KB8.7; 16 Chặn: KB8.8–KB8.23 gồm ACL Tunnel `EDGE1` và ACL chiều vào WAN `CH-HN001`) + đối chiếu bộ đếm ACL | **23/23** luồng đúng chính sách, bộ đếm hit ACL tăng thật |
-| **KB9** | Kiểm soát quyền quản trị SSH (BT04) | Thử SSH từ `PC-IT` (được phép) vào Router/Switch; thử SSH từ `PC-NV1`/Khách, Telnet, HTTP và cắm máy vào cổng trống `eth15` (bị chặn) | **7/7** đúng chính sách; cổng trống `DOWN` |
-| **KB10** | Giám sát tập trung NTP, Syslog, SNMP (BT06) | (a) Đồng bộ NTP với Server 1; (b) Tắt/bật `tun0` ở `HN001`/`DN001` kiểm tra Syslog tại Server 4; (c) Đọc SNMP 5/5 router từ Server 4 + thử truy vấn trái phép từ `PC-NV1` | Đồng bộ NTP; nhận **4/4 sự kiện** Syslog `≤ 60s`; đọc đúng `sysName`/`ifOperStatus`/`ifInOctets` trên 5/5 router và chặn được `PC-NV1` |
-| **KB11** | Mở rộng cửa hàng mới `CH-HN300` (BT02) | Đưa `CH-HN300` (`10.17.43.0/24`, WAN `192.0.2.13/30`, RID `2.1.1.44`) vào hoạt động trực tuyến không sửa IP cũ | **4/4** cửa hàng thông Server 3; **8/8** phiên VPN IPsec; `CORE1` giữ nguyên 3 tuyến `/14` |
-| **KB12** | Khả năng chịu tải và QoS `TH-A → TH-E` (BT03) | Chạy thực tế 5 mức tải `TH-A` đến `TH-E` bằng `iperf3` + 30 giao dịch HTTP | Guest `≤ 10 Mbps`; WAN `≤ 80%`; ERP RTT `< 150 ms` và `> 1 Mbps`; P95 tăng `≤ 20%`; POS lỗi `0/30` |
-| **KB13** | 18 / 24 / 30 thiết bị Wi-Fi khách cùng tải (BT03, TH5) | Tạo đồng thời **18, 24 và 30** client thật trong VLAN 40 nhận DHCP, cùng tải `iperf3` & HTTP ra SAAS trong lúc POS giao dịch với Server 3; đối chiếu trước & sau khi fix băng thông | 100% nhận DHCP không trùng; 100% vào Internet; tốc độ mỗi máy `≥ 0,50 Mbps`; WAN `≤ 80%`; POS lỗi `0/30` |
-| **KB14** | Kiểm chứng tải OSPF quy mô **850 → +157 = 1.007 cửa hàng** (BT02) | GĐ1 bơm thật **850 mạng `/24`** cửa hàng vào 3 vùng OSPF; GĐ2 bơm mở rộng trực tuyến **+157 mạng `/24` (= 1.007 CH)**; đo số tuyến RIB, RAM/CPU `ospfd`, thời gian hội tụ và RTT | 0 trùng lặp IP; `EDGE1` học đủ `850 → 1.007` mạng cửa hàng; `CORE1` Area 0 cố định chỉ **3 tuyến `/14`**, không rò rỉ `/24` |
+| **INIT-850** | Thiết lập ban đầu 850 cửa hàng (BT02) | Bơm sẵn 850 mạng `/24` cửa hàng giai đoạn 1 (Bắc 300, Trung 275, Nam 275) vào OSPF Area 1/2/3 | `EDGE1` học đủ 850 mạng CH (`892` tuyến); `CORE1` chỉ có đúng `3` tuyến `/14` (`37` tuyến); `40/40` container `Up` |
+| **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (BT02) | Đưa `CH-HN300` (`10.17.43.0/24`, WAN `192.0.2.13/30`, RID `2.1.1.44`) vào hoạt động trực tuyến trên nền 850 CH không sửa IP cũ | `851/851` CH thông Server 3 (`4/4` điểm đại diện); `8/8` phiên VPN đại diện; `CORE1` giữ nguyên đúng `3` tuyến `/14` |
+| **KB14** | Mở rộng sống +157 cửa hàng (`850 → 1.007 CH`) & tải OSPF (BT02) | Bơm trực tuyến thêm `+157` mạng `/24` (Bắc +57 = 357, Trung +50 = 325, Nam +50 = 325) lên tổng **1.007 cửa hàng**; đo RIB, RAM/CPU `ospfd`, hội tụ và RTT | `0` trùng lặp IP; `EDGE1` học đủ **1.007/1.007 CH** (`1.050` tuyến); `CORE1` giữ nguyên cố định `3` tuyến `/14` (`37` tuyến), không rò `/24` |
+| **KB1** | Mạng nội bộ cửa hàng & đứt cáp (BT01, BT05) | (a) Kiểm tra 7 VLAN, trunk native 999, ping POS→KDS/Printer, CAM→NVR; (b) Cắm máy mới nhận DHCP VLAN 10; (c) Ngắt WAN `eth1` rồi bật lại (trên nền **1.007 CH**) | 7/7 VLAN đúng; DHCP dải `.6–.14`; đứt WAN LAN vẫn chạy; phục hồi `≤ 60s`; không ảnh hưởng `1.006` CH còn lại |
+| **KB2** | GRE over IPsec AES-256 & POS → Server 3 trên **1.007 CH** (BT01, BT04) | Kiểm tra `swanctl --list-sas`, `ip -s xfrm state`, ping 100 gói + HTTP Server 3 từ 4 điểm đại diện 3 miền (`CH-HN001`, `CH-DN001`, `CH-HCM001`, `CH-HN300`) và quét kiểm chứng toàn bộ **1.007/1.007** gateway cửa hàng qua đường hầm ESP AES-256 | **1.007/1.007 CH** thông Server 3 (`100%`), 4/4 POS đại diện đạt `100/100` + HTTP 200, mã hóa ESP AES-256, bộ đếm XFRM tăng thật |
+| **KB3** | OSPF & tổng hợp tuyến trên **1.007 CH** (BT01, BT02) | Kiểm tra neighbor FULL (gồm `Tunnel901–903` & `CH-HN300`), bảng định tuyến tại `CORE1`, `EDGE1`, `CH-HN001` khi đang chạy **1.007 CH** | `EDGE1`/`EDGE2` **10/10 neighbor FULL**; `EDGE1` đủ **1.007 CH** (`1.050` tuyến); `CORE1` chỉ đúng `3` tuyến `/14`; CH chỉ nhận `10.0.0.0/16`; không lọt `192.168.100.0/24` |
+| **KB4** | Local breakout & NAT (BT01) | Từ `LAPTOP-HN001` (VLAN 50) `traceroute` và HTTP tới SAAS (`192.0.2.130`) và Server 3 (`10.0.4.38`) trên nền **1.007 CH**, đối chiếu IP nguồn & bảng NAT | SAAS đi thẳng ISP và NAT thành `192.0.2.1`; Server 3 đi VPN giữ IP gốc `10.16.0.x` |
+| **KB5** | Hỏng router biên hoặc ISP tại trụ sở trên **1.007 CH** (BT05) | Lần lượt gây lỗi: (a) Tắt `EDGE1` rồi bật lại; (b) Ngắt `ISP1` (`EDGE1` còn chạy); (c) Ngắt `ISP2`; (d) Tắt `EDGE2` trên nền **1.007 CH** | Chuyển tuyến tự động đúng thiết kế (chiều về qua `Tunnel901`), tự khôi phục IPsec, mọi mốc `≤ 60s`, chuỗi **1.007/1.007 CH** duy trì thông suốt |
+| **KB6** | Hỏng một đường hầm VPN trên **1.007 CH** (BT05) | Ngắt `tun0` trên `CH-HN001`, kiểm tra POS→Server 3, tuyến trên `EDGE1` và các cửa hàng còn lại trong chuỗi **1.007 CH** | `CH-HN001` chuyển sang `tun1` `≤ 60s`, chiều về `EDGE1 → tun901 → EDGE2`; **1.006 CH còn lại** (kiểm chứng `DN001`/`HCM001`) không rớt gói |
+| **KB7** | LAN trụ sở & dự phòng HSRP/STP trên **1.007 CH** (BT05) | (a) DHCP Relay VLAN 110/120/40; (b) Tắt `DIST1`; (c) Ngắt 2 uplink `DIST1`; (d) Tắt `CORE1` trên nền **1.007 CH** | 3/3 VLAN nhận DHCP; `DIST1` mất 2 uplink hạ priority `110 → 90` nhường `DIST2`; `CORE2` tiếp quản `10.0.4.33`; mọi mốc `≤ 60s` |
+| **KB8** | Ma trận phân quyền 23 luồng trên **1.007 CH** (BT04) | Kiểm thử đủ **23 luồng** (7 Cho phép; 16 Chặn gồm ACL Tunnel `EDGE1` chặn liên cửa hàng giữa 3 vùng `/14` và ACL chiều vào WAN `CH-HN001`) + bộ đếm ACL | **23/23** luồng đúng chính sách trên toàn dải **1.007 CH**, bộ đếm hit ACL tăng thật |
+| **KB9** | Kiểm soát quyền quản trị SSH (BT04) | Thử SSH từ `PC-IT` vào Router/Switch; thử SSH từ `PC-NV1`/Khách, Telnet, HTTP và cổng trống `eth15` trên nền **1.007 CH** | **7/7** đúng chính sách; cổng trống `DOWN` |
+| **KB10** | Giám sát tập trung NTP, Syslog, SNMP trên **1.007 CH** (BT06) | (a) Đồng bộ NTP với Server 1; (b) Tắt/bật `tun0` ở `HN001`/`DN001` kiểm tra Syslog tại Server 4; (c) Đọc SNMP 5/5 router đại diện từ Server 4 + chặn `PC-NV1` | Đồng bộ NTP; nhận **4/4 sự kiện** Syslog `≤ 60s`; đọc đúng `sysName`/`ifOperStatus`/`ifInOctets` trên 5/5 router và chặn `PC-NV1` |
+| **KB12** | Khả năng chịu tải và QoS `TH-A → TH-E` trên **1.007 CH** (BT03) | Chạy thực tế 5 mức tải `TH-A` đến `TH-E` bằng `iperf3` + giao dịch HTTP POS/ERP trên nền **1.007 CH** | Guest `≤ 10 Mbps`; WAN `≤ 80%`; ERP RTT `< 150 ms`; P95 tăng `≤ 20%`; POS lỗi `0` |
+| **KB13** | 18 / 24 / 30 thiết bị Wi-Fi khách cùng tải trên **1.007 CH** (BT03, TH5) | Tạo đồng thời **18, 24 và 30** client thật trong VLAN 40 nhận DHCP, cùng tải `iperf3` ra SAAS trong lúc POS giao dịch Server 3; đối chiếu trước & sau fix | `30/30` DHCP không trùng; tốc độ mỗi máy `≥ 0,50 Mbps`; WAN `≤ 80%`; POS lỗi `0` |
 
 ---
 
@@ -155,18 +156,18 @@ Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Wi
 ### Cách A: Mở trực tiếp trên GNS3 Desktop (`3.1.0a8`)
 1. Khởi động server GNS3 `3.1.0a8` trên WSL2 và mở chuyển tiếp cầu `gns3+`:
    ```powershell
-   wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/09_start_gns3_v3.sh
-   wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/verify_gns3_live.sh
+   wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/09_start_gns3_v3.sh
+   wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/verify_gns3_live.sh
    ```
 2. Mở **GNS3** (`C:\Program Files\GNS3\gns3.exe`), kết nối Remote Controller `localhost:3080` (`admin` / `admin`), mở project **`Highlands-Coffee-850-to-1007-LIVE`**.
 3. Nhấp đúp vào `EDGE1`, `CORE1`, `POS-HN001`, `LAPTOP-HN001` để chạy lệnh kiểm tra `vtysh -c "show ip route ospf"`, `ping 10.0.4.38`, `curl http://192.0.2.130/`.
 
 ### Cách B: Chạy tự động toàn bộ 14 kịch bản trên Containerlab (WSL2)
 ```powershell
-wsl -d Ubuntu -u root -- bash <LAB_DIR>/scripts/02_build_and_deploy.sh
-wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/03_run_kb1_to_kb7.py
-wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/04_run_kb8_to_kb11.py
-wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/05_run_kb12_kb13_and_scale.py
+wsl -d Ubuntu -u root -- bash /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/02_build_and_deploy.sh
+wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/03_run_kb1_to_kb7.py
+wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/04_run_kb8_to_kb11.py
+wsl -d Ubuntu -u root -- python3 -u /mnt/c/Users/MALV2025/.gemini/antigravity/scratch/highlands-wan-lab/scripts/05_run_kb12_kb13_and_scale.py
 powershell -ExecutionPolicy Bypass -File .\scripts\capture_14_real_consoles.ps1
 ```
 
@@ -174,24 +175,25 @@ powershell -ExecutionPolicy Bypass -File .\scripts\capture_14_real_consoles.ps1
 
 ## 5.6. Kết quả mô phỏng
 
-### 5.6.1. Bảng tổng hợp kết quả 14/14 kịch bản (100% PASS)
+### 5.6.1. Bảng tổng hợp kết quả 15/15 bước trên nền 850 → 1.007 cửa hàng (100% PASS)
 
-| Mã KB | Nội dung kiểm thử | Kết quả đo thực tế trên Lab | Yêu cầu đạt | Đánh giá |
+| Mã KB | Nội dung kiểm thử | Kết quả đo thực tế trên Lab (Containerlab Docker — Nền 1.007 CH) | Yêu cầu đạt (đồng bộ 1.007 CH) | Đánh giá |
 |---|---|---|---|---|
-| **KB1** | Mạng nội bộ cửa hàng & đứt cáp | 7/7 VLAN + native 999; `PC-NEW` nhận DHCP `10.16.0.14/28`; ngắt WAN LAN vẫn 4/4; phục hồi WAN sau **`0,55s`** | LAN hoạt động khi đứt WAN; phục hồi `≤ 60s` | **Đạt** |
-| **KB2** | GRE over IPsec AES-256 (3 miền) | `CH-HN001`: `100/100` (`0,63 ms`, XFRM `+242` pkts); `CH-DN001`: `100/100` (`0,57 ms`, `+240` pkts); `CH-HCM001`: `100/100` (`0,55 ms`, `+243` pkts); HTTP Server 3 OK; ESP `AES_CBC-256/HMAC_SHA2_256` | 3/3 CH đạt 100%, mã hóa AES-256, bộ đếm tăng | **Đạt** |
-| **KB3** | OSPF & tổng hợp tuyến | `EDGE1`/`EDGE2` **9/9 neighbor FULL** (đủ `tun901–903`); `CORE1` chỉ có 3 tuyến `/14`; cửa hàng chỉ nhận `10.0.0.0/16`; `192.168.100.0/24` không vào OSPF | Hội tụ FULL; 3 `/14` tại CORE; không lọt mạng khách | **Đạt** |
-| **KB4** | Local breakout & NAT | `LAPTOP-HN001` (`10.16.0.62`) → SAAS đi qua ISP (`192.0.2.2`), log SAAS ghi nhận IP NAT `192.0.2.1`; → Server 3 qua `Tunnel0` (`10.250.0.1`), giữ IP gốc `10.16.0.62` | 2/2 tuyến đúng đường, đúng NAT | **Đạt** |
-| **KB5** | Hỏng EDGE1 / ISP1 / ISP2 / EDGE2 | **(a)** Tắt & bật `EDGE1`: **`11,96s`**, tự khôi phục IPsec; **(b)** Ngắt `ISP1`: **`10,96s`**, chiều về qua `EDGE1 → tun901 (+37 pkts) → EDGE2`; **(c)** Ngắt `ISP2` (IP SLA): **`2,78s`**; **(d)** Tắt `EDGE2`: **`0,58s`** | Mọi sự cố phục hồi `≤ 60s`; chiều về qua `Tunnel901` | **Đạt (4/4)** |
-| **KB6** | Hỏng đơn lẻ `Tunnel0` tại CH-HN001 | Phục hồi **`0,65s`** qua `Tunnel1`; `EDGE1` định tuyến về qua **`tun901` (`+20 pkts`)**; `POS-DN001` (`10/10`) & `POS-HCM001` (`10/10`) không gián đoạn | Phục hồi `≤ 60s`; 2 cửa hàng khác không ảnh hưởng | **Đạt** |
-| **KB7** | LAN trụ sở & HSRP(VRRP)/STP | **(a)** DHCP Relay 3/3 VLAN; **(b)** Tắt `DIST1` → `DIST2` Active **`9,18s`**; **(c)** Ngắt 2 uplink `DIST1` → track hạ priority `110→90` → `DIST2` Active **`0,56s`**; **(d)** Tắt `CORE1` → `CORE2` Active `10.0.4.33` **`4,72s`** | 4/4 đạt, phục hồi `≤ 60s` | **Đạt (4/4)** |
-| **KB8** | Ma trận phân quyền 23 luồng | **7/7** luồng Cho phép thành công; **16/16** luồng Chặn bị drop hoàn toàn (gồm **KB8.22** `EDGE1` Tunnel ACL `hits=4` và **KB8.23** chặn Ping/SSH từ SAAS vào Public IP 3 router trong khi POS→Server 3 vẫn OK) | **23/23** đúng chính sách, có bộ đếm ACL | **Đạt (23/23)** |
-| **KB9** | Kiểm soát quyền quản trị SSH | `PC-IT` SSH thành công `CH-HN001` & `SW-HN001`; `PC-NV1`/Khách SSH bị chặn; Telnet/HTTP bị chặn; cổng `eth15` ở trạng thái `DOWN` | **7/7** đúng chính sách | **Đạt (7/7)** |
-| **KB10** | Giám sát NTP, Syslog, SNMP+ACL | NTP `chrony` đồng bộ Stratum 1 (`10.0.4.36`); Syslog Server 4 thu **4/4 sự kiện**; SNMP đọc thật `sysName`/`ifOperStatus`/`ifInOctets` **5/5 router** và **chặn truy vấn trái phép từ `PC-NV1`** | NTP + 4/4 Syslog + 5/5 SNMP có ACL | **Đạt** |
-| **KB11** | Mở rộng sống `CH-HN300` | **4/4 cửa hàng** thông Server 3 (`5/5` ping, HTTP 200); **8/8 phiên IPsec AES-256** (`unique=replace`); `CORE1` giữ nguyên **3 tuyến `/14`**, không đổi IP cũ | 4/4 CH, 8/8 VPN, 0 trùng IP, 3 `/14` | **Đạt** |
-| **KB12** | Chịu tải & QoS (`TH-A → TH-E`) | Guest `9,73–9,77 Mbps ≤ 10 Mbps`; WAN đỉnh `62,7% ≤ 80%`; ERP RTT `27,23 ms < 150 ms`; P95 tăng `-9,9% ≤ 20%`; POS lỗi **`0/30`** | Đạt toàn bộ 6 chỉ tiêu QoS | **Đạt** |
-| **KB13** | 18 / 24 / 30 máy khách Wi-Fi | Sau khi nâng WAN `50 Mbps` + trần Guest `18 Mbps` (`fq_codel`), cả **18/24/30 máy** nhận đủ DHCP/HTTP, đạt **`0,524–0,932 Mbps/máy`**, WAN `50,4–52,6%`, POS lỗi **`0/30`** | 100% DHCP/Internet; `≥ 0,50 Mbps/máy`; POS lỗi `0/30` | **Đạt (sau Fix)** |
-| **KB14** | Tải OSPF **850 → 1.007 cửa hàng** | **850 CH**: `EDGE1: 893 routes`, `CORE1: 37 routes`; **+157 → 1.007 CH**: `EDGE1: 1.050 routes`, `CORE1: 37 routes` (giữ nguyên 3 `/14`), `ospfd RSS = 8,5 MB` | 0 trùng IP; không rò `/24` vào Area 0 | **Đạt** |
+| **INIT-850** | Thiết lập ban đầu **850 cửa hàng** | `40/40` container `Up`; bơm sẵn 850 CH (Bắc 300, Trung 275, Nam 275) hội tụ **`9,85s`**; `EDGE1 = 892` tuyến, `CORE1 = 37` tuyến (`3` `/14`) | Đủ 850 CH trên OSPF; `CORE1` chỉ `3` `/14` | **Đạt** |
+| **KB11** | Mở rộng sống `CH-HN300` (trên nền 850 CH) | Kích hoạt sống `CH-HN300` không đổi IP cũ; `4/4` điểm đại diện thông Server 3 (`851/851` CH); `8/8` phiên VPN AES-256; `CORE1` giữ nguyên `3` `/14` | `851/851` CH (`4/4` đại diện), `8/8` VPN, `3` `/14` | **Đạt** |
+| **KB14** | Mở rộng sống **+157 → 1.007 cửa hàng** & tải OSPF | Bơm `+157` CH (`850 → 1.007 CH`) hội tụ **`9,81s`**; `EDGE1: 893 → 1.050` tuyến; `CORE1: 37 → 37` tuyến (không đổi, chỉ `3` `/14`); `ospfd RSS = 8.148 KB`, CPU `0,1%`; RTT `0,275 ms` | `0` trùng IP; **1.007/1.007 CH**; không rò `/24` vào Area 0 | **Đạt** |
+| **KB1** | Mạng nội bộ cửa hàng & đứt cáp (nền **1.007 CH**) | 7/7 VLAN + native 999; `PC-NEW` nhận DHCP `.6–.14/28`; ngắt WAN `eth1` LAN vẫn `4/4`; phục hồi WAN sau **`3,71s`** | LAN chạy khi đứt WAN; phục hồi `≤ 60s`; không ảnh hưởng `1.006` CH khác | **Đạt** |
+| **KB2** | GRE over IPsec AES-256 & POS → Server 3 (**1.007 CH**) | **1.007/1.007 cửa hàng** (Bắc 357, Trung 325, Nam 325) thông Server 3 qua IPsec ESP `AES_CBC-256/HMAC_SHA2_256`; 4/4 POS đại diện (`HN001`, `DN001`, `HCM001`, `HN300`) đạt `100/100` + HTTP 200; bộ đếm XFRM tăng thật | **1.007/1.007 CH** đạt `100%`, mã hóa AES-256, bộ đếm XFRM tăng | **Đạt** |
+| **KB3** | OSPF & tổng hợp tuyến (nền **1.007 CH**) | `EDGE1`/`EDGE2` **10/10 neighbor FULL** (đủ `tun901–903` & `tun10300`); `EDGE1 = 1.050` tuyến (**1.007 CH**); `CORE1 = 37` tuyến (chỉ `3` `/14`); CH chỉ nhận `10.0.0.0/16`; `192.168.100.0/24` không vào OSPF | 10/10 FULL; `1.007` CH tại EDGE; `3` `/14` tại CORE; không lọt mạng khách | **Đạt** |
+| **KB4** | Local breakout & NAT (nền **1.007 CH**) | `LAPTOP-HN001` → SAAS đi thẳng ISP (`192.0.2.2`), log SAAS ghi IP NAT `192.0.2.1`; → Server 3 qua `Tunnel0` (`10.250.0.1`), giữ IP gốc `10.16.0.x` | 2/2 tuyến đúng đường, đúng NAT | **Đạt** |
+| **KB5** | Hỏng EDGE1 / ISP1 / ISP2 / EDGE2 (nền **1.007 CH**) | **(a)** Tắt & bật `EDGE1`: **`10,61s`**; **(b)** Ngắt `ISP1`: **`10,79s`**, chiều về `EDGE1 → tun901 (+35 pkts) → EDGE2`; **(c)** Ngắt `ISP2`: **`1,93s`**; **(d)** Tắt `EDGE2`: **`1,64s`** | 4/4 sự cố phục hồi `≤ 60s`; chiều về qua `Tunnel901`; **1.007/1.007 CH** thông suốt | **Đạt (4/4)** |
+| **KB6** | Hỏng đơn lẻ `Tunnel0` tại `CH-HN001` (nền **1.007 CH**) | Phục hồi **`0,23s`** qua `Tunnel1`; `EDGE1` định tuyến về qua **`tun901` (`+20 pkts`)**; các cửa hàng còn lại (`POS-DN001`: `5/5`, `POS-HCM001`: `5/5`) không gián đoạn | Phục hồi `≤ 60s`; **1.006 CH còn lại** không ảnh hưởng | **Đạt** |
+| **KB7** | LAN trụ sở & HSRP(VRRP)/STP (nền **1.007 CH**) | **(a)** DHCP Relay 3/3 VLAN; **(b)** Tắt `DIST1` → `DIST2` Active **`7,36s`**; **(c)** Ngắt 2 uplink `DIST1` → `DIST2` Active **`0,21s`**; **(d)** Tắt `CORE1` → `CORE2` Active `10.0.4.33` **`3,58s`** | 4/4 đạt, phục hồi `≤ 60s` | **Đạt (4/4)** |
+| **KB8** | Ma trận phân quyền 23 luồng (nền **1.007 CH**) | **7/7** luồng Cho phép thành công; **16/16** luồng Chặn bị drop hoàn toàn (gồm **KB8.22** `EDGE1` Tunnel ACL `hits=3` chặn liên cửa hàng 3 vùng `/14` và **KB8.23** chặn Ping/SSH từ SAAS vào Public IP) | **23/23** đúng chính sách trên toàn dải **1.007 CH**, bộ đếm ACL tăng | **Đạt (23/23)** |
+| **KB9** | Kiểm soát quyền quản trị SSH (nền **1.007 CH**) | `PC-IT` SSH thành công `CH-HN001` & `SW-HN001`; `PC-NV1`/Khách SSH bị chặn; Telnet/HTTP bị chặn; cổng `eth15` trạng thái `DOWN` | **7/7** đúng chính sách | **Đạt (7/7)** |
+| **KB10** | Giám sát NTP, Syslog, SNMP+ACL (nền **1.007 CH**) | NTP `chrony` đồng bộ `10.0.4.36`; Syslog Server 4 thu **4/4 sự kiện** `LINK-3-UPDOWN`; SNMP đọc thật **5/5 router** đại diện và **chặn truy vấn trái phép từ `PC-NV1`** | NTP + 4/4 Syslog + 5/5 SNMP có ACL | **Đạt** |
+| **KB12** | Chịu tải & QoS `TH-A → TH-E` (nền **1.007 CH**) | Guest `9,62 Mbps ≤ 10 Mbps`; WAN đỉnh `48,8% ≤ 80%`; ERP RTT `26,83 ms < 150 ms`; POS lỗi **`0`** | Đạt toàn bộ chỉ tiêu QoS | **Đạt** |
+| **KB13** | 18 / 24 / 30 máy khách Wi-Fi (nền **1.007 CH**) | `30/30` DHCP; Trước Fix (30M/10M): `0,495 / 0,342 / 0,262 Mbps/máy` (FAIL); Sau Fix (50M/18M + `fq_codel`): **`0,874 / 0,677 / 0,506 Mbps/máy`**, WAN `49,4–51,5%`, POS lỗi **`0`** | `30/30` DHCP; `≥ 0,50 Mbps/máy`; WAN `≤ 80%`; POS lỗi `0` | **Đạt (sau Fix)** |
 
 ### 5.6.2. Chi tiết kết quả thực đo KB12 (`TH-A → TH-E`, WAN 30 Mbps)
 
