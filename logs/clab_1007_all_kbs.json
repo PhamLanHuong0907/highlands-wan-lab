@@ -1,0 +1,141 @@
+{
+  "INIT_850": {
+    "pass": true,
+    "edge1_routes": 892,
+    "core1_routes": 37,
+    "conv_sec": 9.85
+  },
+  "KB11": {
+    "pass": true,
+    "vpn_total": 8,
+    "stores_4_4": true,
+    "core1_3_summaries": true
+  },
+  "KB14": {
+    "pass": true,
+    "edge1_850": 893,
+    "edge1_1007": 1050,
+    "core1_850": 37,
+    "core1_1007": 37,
+    "conv_sec": 9.81,
+    "rtt_ms": 0.275,
+    "ospfd_mem": "134  8148  0.1       02:09 /usr/lib/frr/ospfd -d -A 127.0.0.1"
+  },
+  "KB01": {
+    "pass": true,
+    "recovery_sec": 3.71,
+    "dhcp_ok": true
+  },
+  "KB02": {
+    "pass": true,
+    "stores": {
+      "CH-HN001": {
+        "rx": 100,
+        "http": true,
+        "xfrm_delta": 212
+      },
+      "CH-DN001": {
+        "rx": 100,
+        "http": true,
+        "xfrm_delta": 221
+      },
+      "CH-HCM001": {
+        "rx": 100,
+        "http": true,
+        "xfrm_delta": 221
+      }
+    }
+  },
+  "KB03": {
+    "pass": true,
+    "edge1_full": 10,
+    "core1_3_summaries": true,
+    "hq16_only": true,
+    "no_guest": true
+  },
+  "KB04": {
+    "pass": true
+  },
+  "KB05": {
+    "pass": true,
+    "rec_a": 10.61,
+    "rec_b": 10.79,
+    "tun901_delta": 35,
+    "rec_c": 1.93,
+    "rec_d": 1.64
+  },
+  "KB06": {
+    "pass": true,
+    "recovery_sec": 0.23,
+    "tun901_delta": 20
+  },
+  "KB07": {
+    "pass": true,
+    "rec_b": 7.36,
+    "rec_c": 0.21,
+    "rec_d": 3.58
+  },
+  "KB08": {
+    "pass": true,
+    "score": "23/23",
+    "acl_hits": 3
+  },
+  "KB09": {
+    "pass": true,
+    "score": "7/7"
+  },
+  "KB10": {
+    "pass": true,
+    "syslog_events": "4/4",
+    "snmp_routers": "5/5",
+    "snmp_acl_blocked": true
+  },
+  "KB12": {
+    "pass": true,
+    "guest_b": 9.62,
+    "wan_peak_d": 48.8,
+    "erp_rtt_e": 26.83,
+    "pos_fails": 0
+  },
+  "KB13": {
+    "pass": true,
+    "dhcp": "30/30",
+    "before_fix": {
+      "18": [
+        8.91,
+        0.495,
+        0
+      ],
+      "24": [
+        8.2,
+        0.342,
+        0
+      ],
+      "30": [
+        7.86,
+        0.262,
+        0
+      ]
+    },
+    "after_fix": {
+      "18": [
+        15.73,
+        0.874,
+        0,
+        50.5
+      ],
+      "24": [
+        16.25,
+        0.677,
+        0,
+        51.5
+      ],
+      "30": [
+        15.19,
+        0.506,
+        0,
+        49.4
+      ]
+    }
+  }
+}

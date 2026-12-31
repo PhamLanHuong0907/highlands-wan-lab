@@ -120,20 +120,20 @@ Hệ thống được kiểm thử toàn diện qua **14 kịch bản** bao ph�
 
 ## 5.3. Quy trình mô phỏng
 
-1. **Bước 1 – Chuẩn bị hạ tầng**: Cài Docker Engine, Containerlab v0.83.0, GNS3 Server v3.1.0a8 + uBridge v1.3.3 trên Ubuntu 24.04 WSL2; build image `highlands-node:latest`.
-2. **Bước 2 – Triển khai & cấu hình mạng**: Dựng topology 38 node trên Containerlab (`highlands-wan.clab.yml`) và dự án sống 35 node trên GNS3 (`Highlands-Coffee-850-to-1007-LIVE`); nạp cấu hình tự động cho 802.1Q/RSTP, VRRP + uplink tracking, FRR OSPF, strongSwan IKEv2 AES-256, `nftables`, `tc HTB`, NTP/Syslog/SNMP.
-3. **Bước 3 – Chạy kiểm thử chức năng & dự phòng (KB1–KB7)**: Xác minh LAN/VLAN, IPsec AES-256, tổng hợp tuyến OSPF, Local Breakout NAT, chuyển tuyến sự cố EDGE/ISP/Tunnel và dự phòng HSRP/STP.
-4. **Bước 4 – Chạy kiểm thử bảo mật, giám sát & mở rộng (KB8–KB11)**: Quét đủ 23 luồng phân quyền kèm bộ đếm ACL, kiểm tra SSH/Telnet/HTTP/cổng trống, NTP/Syslog/SNMP+ACL và kích hoạt sống điểm mới `CH-HN300`.
-5. **Bước 5 – Chạy kiểm thử chịu tải, 30 máy khách & tải OSPF 850 → 1.007 CH (KB12–KB14)**: Ghi nhận lỗi thực đo tại KB13 (24 và 30 máy `< 0,50 Mbps`), thực hiện fix nâng WAN `50 Mbps` + trần Guest `18 Mbps` (`fq_codel`) và đo lại xác nhận đạt; bơm tải 850 → +157 (= 1.007) mạng `/24` vào OSPF.
-6. **Bước 6 – Chụp ảnh minh chứng & xuất báo cáo**: Lưu toàn bộ log JSON và sinh 10 ảnh chụp độ phân giải cao.
+1. **Bước 1 – Chuẩn bị hạ tầng & Triển khai 40 container Docker**: Cài Docker Engine + Containerlab trên Ubuntu 24.04 WSL2; build image `highlands-node:latest`; dựng 40 container (`highlands-wan.clab.yml`) và nạp tự động 802.1Q/RSTP, VRRP + uplink tracking, FRR OSPF, strongSwan IKEv2 AES-256, `nftables`, `tc HTB`, NTP/Syslog/SNMP.
+2. **Bước 2 – Thiết lập nền ban đầu 850 cửa hàng (`INIT_850`)**: Bơm trực tiếp **850 mạng `/24`** cửa hàng vào OSPF Area 1 (300 CH), Area 2 (275 CH), Area 3 (275 CH); xác minh `EDGE1` học đủ `892` tuyến và `CORE1` giữ đúng `3` tuyến `/14`.
+3. **Bước 3 – Mở rộng sống +157 cửa hàng lên tổng 1.007 cửa hàng (`KB11` & `KB14`)**: Kích hoạt sống điểm mới `CH-HN300` (8/8 VPN IPsec AES-256) và bơm trực tuyến `+157` cửa hàng 3 miền lên tổng **1.007 cửa hàng** (`EDGE1 = 1.050` tuyến, `CORE1 = 37` tuyến không đổi).
+4. **Bước 4 – Chạy toàn bộ các kịch bản kiểm thử (`KB01`–`KB10`, `KB12`, `KB13`) trên nền 1.007 cửa hàng**: Xác minh đầy đủ LAN/VLAN, IPsec AES-256, OSPF, Local Breakout NAT, chuyển tuyến sự cố EDGE/ISP/Tunnel, dự phòng HSRP/STP, ma trận bảo mật 23 luồng + ACL, SSH/cổng trống, NTP/Syslog/SNMP+ACL, chịu tải QoS `TH-A → TH-E` và 18/24/30 máy Wi-Fi khách (trước & sau fix 50M/18M).
+5. **Bước 5 – Chụp màn hình Terminal chạy thực tế & xuất log**: Chụp trực tiếp **15 ảnh màn hình Windows Terminal** (`1468×910`) lưu tại `screenshots/real_console/` và lưu log đo thực tế tại `logs/clab_1007_all_kbs.json`.
 
 ---
 
 ## 5.4. Ảnh mô phỏng (Chụp màn hình Terminal chạy thực tế)
 
-Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Windows Terminal** khi thực thi lệnh thật trên các container mạng (`screenshots/real_console/`):
+Toàn bộ ảnh minh chứng được chụp trực tiếp từ cửa sổ **Windows Terminal** (`1468×910`) khi thực thi lệnh thật trên 40 container Docker theo trình tự **850 → mở rộng +157 = 1.007 cửa hàng**, sau đó chạy toàn bộ `KB01`–`KB13` trên nền **1.007 cửa hàng** (`screenshots/real_console/`):
 
-- **Hình 5.1**: KB01 — Mạng nội bộ `CH-HN001` (7 VLAN) & chịu lỗi đứt cáp WAN — `screenshots/real_console/KB01_real_console.png`
+- **Hình 5.0**: INIT-850 — Thiết lập ban đầu 850 cửa hàng (Bắc 300, Trung 275, Nam 275) — `screenshots/real_console/00_INIT_850_real_console.png`
+- **Hình 5.1**: KB01 — Mạng nội bộ `CH-HN001` (7 VLAN) & chịu lỗi đứt cáp WAN (nền 1.007 CH) — `screenshots/real_console/KB01_real_console.png`
 - **Hình 5.2**: KB02 — GRE over IPsec AES-256 & POS → Server 3 (3 miền) — `screenshots/real_console/KB02_real_console.png`
 - **Hình 5.3**: KB03 — OSPF đa vùng & tổng hợp tuyến `/14` — `screenshots/real_console/KB03_real_console.png`
 - **Hình 5.4**: KB04 — Local breakout NAT & VPN giữ IP gốc — `screenshots/real_console/KB04_real_console.png`

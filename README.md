@@ -51,8 +51,9 @@ highlands-wan-lab/
 │   ├── 09_start_gns3_v3.sh                 # Khởi động GNS3 Server v3 trên WSL2 (tùy chọn)
 │   ├── 10_build_gns3_live_850_1007.py      # Dựng topology sống trên GNS3 v3
 │   ├── 11_provision_gns3_full_services.py  # Nạp đầy đủ dịch vụ vào các container GNS3
-│   ├── run_real_console_kb.py              # Chạy từng kịch bản KB1–KB14 trực tiếp trên terminal với đầu ra CLI thật
-│   ├── capture_14_real_consoles.ps1        # Mở Windows Terminal thật và chụp ảnh màn hình từng kịch bản KB1–KB14
+│   ├── run_clab_1007_console.py            # Chạy từng kịch bản trên nền 850 -> +157 = 1.007 cửa hàng trực tiếp trên Containerlab Docker
+│   ├── run_real_console_kb.py              # Chạy từng kịch bản KB1–KB14 trên GNS3 trực tiếp trên terminal
+│   ├── capture_14_real_consoles.ps1        # Mở Windows Terminal thật, chạy đủ 15 bước (INIT_850 -> KB11 -> KB14 -> KB01..KB13) & chụp màn hình
 │   ├── verify_gns3_live.sh                 # Kiểm tra nhanh trạng thái GNS3 Live
 │   ├── run_single_kb.py                    # Chạy một kịch bản trên GNS3 (giao diện gọi file này)
 │   ├── test_all_gns3_kb.py                 # Chạy lần lượt KB1 → KB14 trên GNS3 và in bảng tổng hợp
@@ -60,9 +61,9 @@ highlands-wan-lab/
 ├── highlands_scenario_runner_gui.py        # Giao diện chạy kịch bản trên Windows (cần GNS3 đang chạy)
 ├── RUN_SCENARIO_RUNNER.bat                 # Mở giao diện, có cửa sổ lệnh
 ├── CHAY_KICH_BAN_GNS3.bat                  # Mở giao diện, không có cửa sổ lệnh
-├── logs/                                   # Log kết quả đo thực tế dạng JSON và log chụp terminal
+├── logs/                                   # Log kết quả đo thực tế (clab_1007_all_kbs.json, real_console_capture.log...)
 ├── screenshots/
-│   └── real_console/                       # 14 ảnh chụp màn hình Windows Terminal chạy thực tế (KB01 → KB14)
+│   └── real_console/                       # 15 ảnh chụp màn hình Windows Terminal chạy thực tế (00_INIT_850 + KB01 → KB14)
 ├── BAO_CAO_KIEM_THU_MO_PHONG.md            # Báo cáo kiểm thử chi tiết (Chương 5)
 └── README.md                               # Tài liệu hướng dẫn cài đặt, chạy và sử dụng
 ```
@@ -163,15 +164,23 @@ Kết quả log chi tiết được ghi vào thư mục `logs/`:
 - `logs/kb8_to_kb11.json`
 - `logs/kb12_kb13_scale.json`
 
-### 5.3. Chạy từng kịch bản lẻ & chụp ảnh màn hình Terminal thật (Windows Terminal)
+### 5.3. Chạy theo đúng trình tự 850 → mở rộng +157 (= 1.007 cửa hàng) & chụp màn hình Terminal thật
 
-Nếu dùng cùng GNS3 Server v3 (`09_start_gns3_v3.sh`), có thể chạy từng kịch bản riêng lẻ trực tiếp trên terminal:
+Trình tự chuẩn chạy trực tiếp trên 40 container Docker của Containerlab:
+1. **`INIT_850`**: Thiết lập nền ban đầu **850 cửa hàng** (Bắc 300, Trung 275, Nam 275).
+2. **`KB11` + `KB14`**: Mở rộng sống `CH-HN300` và `+157` cửa hàng lên tổng **1.007 cửa hàng** (`EDGE1 = 1.050` tuyến OSPF, `CORE1 = 37` tuyến với đúng 3 tuyến `/14`).
+3. **`KB01` → `KB10`, `KB12`, `KB13`**: Chạy toàn bộ các kịch bản còn lại trực tiếp trên nền mạng đang vận hành **1.007 cửa hàng**.
+
+Chạy lẻ một kịch bản bất kỳ trên terminal:
 
 ```powershell
-wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/run_real_console_kb.py KB1
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/run_clab_1007_console.py INIT_850
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/run_clab_1007_console.py KB11
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/run_clab_1007_console.py KB14
+wsl -d Ubuntu -u root -- python3 -u <LAB_DIR>/scripts/run_clab_1007_console.py KB01
 ```
 
-Hoặc tự động mở cửa sổ Windows Terminal thật, chạy lần lượt `KB1 → KB14` và chụp màn hình lưu vào `screenshots/real_console/`:
+Hoặc tự động mở cửa sổ **Windows Terminal thật**, deploy 40 container (nếu chưa chạy), thực thi lần lượt cả 15 bước và chụp màn hình lưu vào `screenshots/real_console/`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\capture_14_real_consoles.ps1
@@ -185,26 +194,27 @@ wsl -d Ubuntu -u root -- containerlab destroy -t /root/highlands-wan-lab/highlan
 
 ---
 
-## 6. Tổng hợp 14 kịch bản & Ảnh chụp màn hình Terminal thực tế
+## 6. Tổng hợp 15 bước kiểm thử (Nền 850 → Mở rộng 1.007 CH) & Ảnh chụp Terminal thực tế
 
-Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_KIEM_THU_MO_PHONG.md](./BAO_CAO_KIEM_THU_MO_PHONG.md).
+Chi tiết đầy đủ các thông số đo và phân tích xem tại [BAO_CAO_KIEM_THU_MO_PHONG.md](./BAO_CAO_KIEM_THU_MO_PHONG.md) và file log [logs/clab_1007_all_kbs.json](./logs/clab_1007_all_kbs.json).
 
-| Mã KB | Nội dung kiểm thử | Kết quả | Ảnh chụp Terminal thực tế |
-|---|---|---|---|
-| **KB01** | Mạng nội bộ `CH-HN001` (7 VLAN) & chịu lỗi đứt cáp WAN | **PASS** | [KB01_real_console.png](screenshots/real_console/KB01_real_console.png) |
-| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (3 miền) | **PASS** | [KB02_real_console.png](screenshots/real_console/KB02_real_console.png) |
-| **KB03** | OSPF đa vùng (9/9 FULL) & tổng hợp tuyến `/14` | **PASS** | [KB03_real_console.png](screenshots/real_console/KB03_real_console.png) |
-| **KB04** | Local breakout NAT (SaaS) & VPN giữ IP gốc (Server 3) | **PASS** | [KB04_real_console.png](screenshots/real_console/KB04_real_console.png) |
-| **KB05** | Dự phòng sự cố EDGE1 / ISP1 / ISP2 / EDGE2 (`≤ 60s`) | **PASS** | [KB05_real_console.png](screenshots/real_console/KB05_real_console.png) |
-| **KB06** | Hỏng đơn lẻ `Tunnel0` tại `CH-HN001` → chuyển `Tunnel1` | **PASS** | [KB06_real_console.png](screenshots/real_console/KB06_real_console.png) |
-| **KB07** | LAN trụ sở & dự phòng HSRP (VRRP) + Uplink Track + STP | **PASS** | [KB07_real_console.png](screenshots/real_console/KB07_real_console.png) |
-| **KB08** | Ma trận phân quyền bảo mật **23/23 luồng** + Tunnel ACL & WAN FW | **PASS** | [KB08_real_console.png](screenshots/real_console/KB08_real_console.png) |
-| **KB09** | Kiểm soát quyền quản trị SSH (`PC-IT`), chặn Telnet/HTTP & cổng trống | **PASS** | [KB09_real_console.png](screenshots/real_console/KB09_real_console.png) |
-| **KB10** | Giám sát tập trung: NTP, Syslog 4/4 sự kiện, SNMP + ACL 5/5 router | **PASS** | [KB10_real_console.png](screenshots/real_console/KB10_real_console.png) |
-| **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (8/8 VPN, giữ nguyên 3 `/14`) | **PASS** | [KB11_real_console.png](screenshots/real_console/KB11_real_console.png) |
-| **KB12** | Khả năng chịu tải & QoS `TH-A → TH-E` (`iperf3` + `tc HTB`) | **PASS** | [KB12_real_console.png](screenshots/real_console/KB12_real_console.png) |
-| **KB13** | 18 / 24 / 30 máy Wi-Fi khách cùng tải (Trước fix → Sau fix 50M/18M) | **PASS** | [KB13_real_console.png](screenshots/real_console/KB13_real_console.png) |
-| **KB14** | Kiểm chứng tải OSPF quy mô thật **850 → +157 = 1.007 cửa hàng** | **PASS** | [KB14_real_console.png](screenshots/real_console/KB14_real_console.png) |
+| Thứ tự / Mã | Nội dung kiểm thử | Quy mô nền | Kết quả | Ảnh chụp Terminal thực tế |
+|---|---|---|---|---|
+| **00 (INIT)** | Thiết lập ban đầu **850 cửa hàng** (Bắc 300, Trung 275, Nam 275) | 850 CH | **PASS** | [00_INIT_850_real_console.png](screenshots/real_console/00_INIT_850_real_console.png) |
+| **KB11** | Mở rộng sống cửa hàng mới `CH-HN300` (4/4 CH, 8/8 VPN, 3 `/14`) | 850 → +1 CH | **PASS** | [KB11_real_console.png](screenshots/real_console/KB11_real_console.png) |
+| **KB14** | Mở rộng sống **+157 cửa hàng** lên tổng **1.007 cửa hàng** (`EDGE1=1.050`, `CORE1=37`) | **850 → 1.007 CH** | **PASS** | [KB14_real_console.png](screenshots/real_console/KB14_real_console.png) |
+| **KB01** | Mạng nội bộ `CH-HN001` (7 VLAN, DHCP) & chịu lỗi đứt cáp WAN | **1.007 CH** | **PASS** | [KB01_real_console.png](screenshots/real_console/KB01_real_console.png) |
+| **KB02** | GRE over IPsec AES-256 & POS → Server 3 (3 miền) | **1.007 CH** | **PASS** | [KB02_real_console.png](screenshots/real_console/KB02_real_console.png) |
+| **KB03** | OSPF đa vùng (10/10 FULL gồm `tun901–903`) & tổng hợp tuyến `/14` | **1.007 CH** | **PASS** | [KB03_real_console.png](screenshots/real_console/KB03_real_console.png) |
+| **KB04** | Local breakout NAT (SaaS) & VPN giữ IP gốc (Server 3) | **1.007 CH** | **PASS** | [KB04_real_console.png](screenshots/real_console/KB04_real_console.png) |
+| **KB05** | Dự phòng sự cố EDGE1 / ISP1 (`tun901`) / ISP2 / EDGE2 (`≤ 60s`) | **1.007 CH** | **PASS** | [KB05_real_console.png](screenshots/real_console/KB05_real_console.png) |
+| **KB06** | Hỏng đơn lẻ `Tunnel0` tại `CH-HN001` → chuyển `Tunnel1` | **1.007 CH** | **PASS** | [KB06_real_console.png](screenshots/real_console/KB06_real_console.png) |
+| **KB07** | LAN trụ sở & dự phòng HSRP (VRRP) + Uplink Track + STP | **1.007 CH** | **PASS** | [KB07_real_console.png](screenshots/real_console/KB07_real_console.png) |
+| **KB08** | Ma trận phân quyền bảo mật **23/23 luồng** + Tunnel ACL & WAN FW | **1.007 CH** | **PASS** | [KB08_real_console.png](screenshots/real_console/KB08_real_console.png) |
+| **KB09** | Kiểm soát quyền quản trị SSH (`PC-IT`), chặn Telnet/HTTP & cổng trống | **1.007 CH** | **PASS** | [KB09_real_console.png](screenshots/real_console/KB09_real_console.png) |
+| **KB10** | Giám sát tập trung: NTP, Syslog 4/4 sự kiện, SNMP + ACL 5/5 router | **1.007 CH** | **PASS** | [KB10_real_console.png](screenshots/real_console/KB10_real_console.png) |
+| **KB12** | Khả năng chịu tải & QoS `TH-A → TH-E` (`iperf3` + `tc HTB`) | **1.007 CH** | **PASS** | [KB12_real_console.png](screenshots/real_console/KB12_real_console.png) |
+| **KB13** | 18 / 24 / 30 máy Wi-Fi khách cùng tải (Trước fix 10M → Sau fix 50M/18M) | **1.007 CH** | **PASS** | [KB13_real_console.png](screenshots/real_console/KB13_real_console.png) |
 
 > **Lưu ý KB12:** tiêu chí "P95 tăng ≤ 20%" chỉ được script kiểm tra ở TH-E. Ở TH-C, P95 của giao dịch POS tăng từ 3,33 ms lên 5,90 ms (+77%), vượt mức 20%, dù giá trị tuyệt đối vẫn thấp và không có giao dịch lỗi (`logs/kb12_kb13_scale.json`).
 
