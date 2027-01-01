@@ -8,7 +8,9 @@ Mô hình thu gọn của thiết kế: trụ sở (2 EDGE, 2 CORE, 2 DIST, swit
 
 | File / thư mục | Nội dung |
 |---|---|
-| `WAN_ChuoiCaPhe_p3_scenarios.pkt` | File mô phỏng: 51 thiết bị, 55 liên kết, đủ cấu hình KB1–KB11 và 8 kịch bản PDU có sẵn |
+| `WAN_ChuoiCaPhe_p3_scenarios.pkt` | **Bản nên dùng.** 51 thiết bị, 55 liên kết, đủ cấu hình KB1–KB11 và 8 kịch bản PDU có sẵn |
+| `WAN_ChuoiCaPhe_p3.pkt` | Bản trước đó: 51 thiết bị, có `CH-HN300`, chưa có kịch bản PDU |
+| `WAN_ChuoiCaPhe_p2.pkt` | Mốc xong Phần 2: 48 thiết bị, 3 cửa hàng, chưa có `CH-HN300`. **Còn lỗi:** trên EDGE2, đích của Tunnel901–903 là chính EDGE2 (`10.0.254.12/.22/.32`), phải sửa thành `10.0.254.11/.21/.31` |
 | `Kich_ban_Mo_phong_Packet_Tracer-v5.docx` | Kịch bản, tiêu chí và kết quả KB1–KB13 |
 | `Huong_dan_Phan1_Dung_topology.md` | Dựng topology từ đầu |
 | `Huong_dan_Phan2_Cau_hinh.md` | Cấu hình từng thiết bị |
@@ -35,7 +37,7 @@ Mô hình thu gọn của thiết kế: trụ sở (2 EDGE, 2 CORE, 2 DIST, swit
 
 ## 3. Trạng thái của KB12 và KB13
 
-File `.pkt` được lưu trước khi chạy KB12 và KB13, nên chưa có hai phần này:
+Cả ba file `.pkt` đều được lưu trước khi chạy KB12 và KB13, nên chưa có hai phần này:
 
 - **KB12:** dán `KB12_QoS_CH-HN001.txt` vào `CH-HN001`, rồi kiểm tra bằng `show policy-map interface`.
 - **KB13:** sao chép `PHONE1-HN001` cho đủ 18 máy (Phần 3, mục KB13). Nếu trùng IP, chạy `ipconfig /release` trên các máy, rồi `ipconfig /renew` lần lượt từng máy.
